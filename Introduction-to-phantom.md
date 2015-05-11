@@ -8,8 +8,6 @@ To stay up-to-date with our latest releases and news, follow us on Twitter: [@we
 If you use phantom, please consider adding your company to our list of adopters. Phantom is and will always be completely free and open source, 
 but the more adopters our projects have, the more people from our company will actively work to make them better.
 
-### Adopters
-
 Adopters
 ========
 
@@ -24,3 +22,18 @@ This is a list of companies that have embraced phantom as part of their technolo
 - [Socrata](http://www.socrata.com)
 
 
+Commercial support
+===================
+<a href="#table-of-contents">back to top</a>
+
+We, the people behind phantom run a software development house specialised in Scala and NoSQL. If you are after enterprise grade
+training or support for using phantom, [Websudos](http://websudos.com) is here to help!
+
+We offer a comprehensive range of elite Scala development services, including but not limited to:
+
+- Software development
+- Remote contractors for hire
+- Advanced Scala and Cassandra training
+
+
+We are huge advocates of open source and we will open source every project we can! To read more about our OSS efforts, click [here](http://www.websudos.com/work).
