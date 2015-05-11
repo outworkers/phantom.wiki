@@ -6,6 +6,7 @@ The available operations and the tests are [here](https://github.com/websudos/ph
 
 ```scala
 import com.websudos.phantom.dsl._
+
 class CounterTableTest extends CassandraTable[CounterTableTest, CounterRecord] {
 
   object id extends UUIDColumn(this) with PartitionKey[UUID]
