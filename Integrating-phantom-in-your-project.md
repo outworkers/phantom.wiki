@@ -17,7 +17,7 @@ resolvers ++= Seq(
   "Sonatype staging"                 at "http://oss.sonatype.org/content/repositories/staging",
   "Java.net Maven2 Repository"       at "http://download.java.net/maven/2/",
   "Twitter Repository"               at "http://maven.twttr.com",
-  "Websudos releases"                at "http://maven.websudos.co.uk/ext-release-local"
+  "Websudos releases"                at "https://dl.bintray.com/websudos/oss-releases/"
 )
 ```
 
