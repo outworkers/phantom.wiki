@@ -59,7 +59,7 @@
   <ul>
     <li><a href="#auto-embedded-cassandra">Auto-embeddeded Cassandra</a></li>
     <li><a href="#using-the-default-suite">Using the default PhantomCassandraSuite to write tests</a></li>
-    <li><a href="#using-the-automated-tools">Using the phantom manager to auto-create, auto-migrate and auto-truncate tables</a></li>
+    <li><a href="#using-the-automated-tools">Using the phantom manager to create and truncate tables</a></li>
     <li>
       <p><a href="#running-tests">Running the tests locally</a></p>
       <ul>
