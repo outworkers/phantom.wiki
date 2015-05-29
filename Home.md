@@ -2,6 +2,8 @@
 ==============
 Reactive type-safe Scala driver for Apache Cassandra/Datastax Enterprise
 
+![phantom](https://s3-eu-west-1.amazonaws.com/websudos/oss/logos/phantom.png "Websudos Phantom")
+
 To stay up-to-date with our latest releases and news, follow us on Twitter: [@websudos](https://twitter.com/websudos).
 
 If you use phantom, please consider adding your company to our list of adopters. Phantom is and will always be completely free and open source, 
