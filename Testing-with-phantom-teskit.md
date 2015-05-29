@@ -15,7 +15,7 @@ run all the tests and cleanup after tests are done.
 The other, more complex implementation, targets users who want to use phantom/Cassandra in a distributed environment. This is an easy way to automate 
 multi-DC or multi-cluster tests via service discovery with Apache ZooKeeper. More details are available right above.
 
-For this, simply use create a test using a (ZkContactPointLookup)[https://github.com/websudos/phantom/blob/develop/phantom-zookeeper/src/main/scala/com/websudos/phantom/zookeeper/ZkContactPointLookup.scala] and mixin the resulting connector into the test.
+For this, simply use create a test using a [ZkContactPointLookup](https://github.com/websudos/phantom/blob/develop/phantom-zookeeper/src/main/scala/com/websudos/phantom/zookeeper/ZkContactPointLookup.scala) and mixin the resulting connector into the test.
 
 
 There are 4 core implementations available:
