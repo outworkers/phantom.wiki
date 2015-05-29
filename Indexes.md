@@ -87,17 +87,6 @@ It's generally best to avoid it, we implemented it to show off what good guys we
 When you mix in ```Index[T]``` on a column, phantom will let you use it in a ```where``` clause.
 However, don't forget to ```allowFiltering``` for such queries, otherwise C* will give you an error.
 
-<a id="clustering-order">ClusteringOrder</a>
-=================================================
-
-This can be used with either ```java.util.Date``` or ```org.joda.time.DateTime```. It tells Cassandra to store records in a certain order based on this field.
-
-An example might be: ```object timestamp extends DateTimeColumn(this) with ClusteringOrder[DateTime] with Ascending```
-To fully define a clustering column, you MUST also mixin either ```Ascending``` or ```Descending``` to indicate the sorting order.
-
-<a id="secondary-keys">CQL 3 Secondary Keys</a>
-===============================================
-<a href="#table-of-contents">back to top</a>
 
 When you want to use a column in a ```where``` clause, you need an index on it. Cassandra data modeling is out of the scope of this writing, 
 but phantom offers ```com.websudos.phantom.keys.Index``` to enable querying.
@@ -125,3 +114,11 @@ sealed class ExampleRecord4 extends CassandraTable[ExampleRecord4, ExampleModel]
   }
 }
 ```
+
+<a id="clustering-order">ClusteringOrder</a>
+=================================================
+
+This can be used with either ```java.util.Date``` or ```org.joda.time.DateTime```. It tells Cassandra to store records in a certain order based on this field.
+
+An example might be: ```object timestamp extends DateTimeColumn(this) with ClusteringOrder[DateTime] with Ascending```
+To fully define a clustering column, you MUST also mixin either ```Ascending``` or ```Descending``` to indicate the sorting order.
