@@ -18,12 +18,12 @@
     <li><a href="https://github.com/websudos/phantom/wiki/Collection-operators#map-operators">Map operators</a></li>
     <li><a href="#automated-schema-generation">Automated schema generation</a></li>
     <li>
-      <p><a href="#indexing-columns">Indexing columns</a></p>
+      <p><a href="https://github.com/websudos/phantom/wiki/Partition-Key#indexing-columns">Indexing columns</a></p>
       <ul>
-        <li><a href="#partition-key">PartitionKey</a></li>
-        <li><a href="#primary-key">PrimaryKey</a></li>
-        <li><a href="#secondary-index">SecondaryIndex</a></li>
-        <li><a href="#clustering-order">ClusteringOrder</a></li>
+        <li><a href="https://github.com/websudos/phantom/wiki/Partition-Key#partition-key">PartitionKey</a></li>
+        <li><a href="https://github.com/websudos/phantom/wiki/Partition-Key#primary-key">PrimaryKey</a></li>
+        <li><a href="https://github.com/websudos/phantom/wiki/Partition-Key#secondary-index">SecondaryIndex</a></li>
+        <li><a href="https://github.com/websudos/phantom/wiki/Partition-Key#clustering-order">ClusteringOrder</a></li>
       </ul>
     </li>
     <li><a href="#thrift-columns">Thrift columns</a></li>
