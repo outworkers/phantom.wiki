@@ -10,7 +10,7 @@ The ```type``` in the below example is always a default C* type.
 JSON columns require you to define a ```toJson``` and ```fromJson``` method, telling phantom how to go from a ```String``` to the type you need. 
 It makes no assumptions as to what library you are using, although we have tested with ```lift-json``` and ```play-json```.
 
-Examples on how to use JSON columns can be found in [JsonColumnTest.scala](https://github.com/websudos/phantom/blob/develop/phantom-dsl/src/test/scala/com/websudos/phantom/dsl/builder/query/db/specialized/JsonColumnTest.scala)
+Examples on how to use JSON columns can be found in [JsonColumnTest.scala](https://github.com/websudos/phantom/blob/develop/phantom-dsl/src/test/scala/com/websudos/phantom/dsl/builder/db/query/specialized/JsonColumnTest.scala)
 
 | phantom columns                     | Cassandra columns       |
 | ---------------                     | -----------------       |
