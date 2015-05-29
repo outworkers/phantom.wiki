@@ -10,7 +10,7 @@
   <p>Phantom columns</p>
   <ul>
     <li><a href="https://github.com/websudos/phantom/wiki/Primitive-columns">Primitive columns</a></li>
-    <li><a href="#optional-primitive-columns">Optional primitive columns</a></li>
+    <li><a href="https://github.com/websudos/phantom/wiki/Optional-primitive-columns">Optional primitive columns</a></li>
     <li><a href="#collection-columns">Collection columns</a></li>
     <li><a href="#collections-and-operators">Collection operators</a></li>
     <li><a href="#list-operators">List operators</a></li>
