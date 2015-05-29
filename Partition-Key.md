@@ -1,5 +1,57 @@
 [![Build Status](https://travis-ci.org/websudos/phantom.svg?branch=develop)](https://travis-ci.org/websudos/phantom) [![Coverage Status](https://coveralls.io/repos/websudos/phantom/badge.svg)](https://coveralls.io/r/websudos/phantom) [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.websudos/phantom_2.10/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.websudos/phantom_2.10) [![Download](https://api.bintray.com/packages/websudos/oss-releases/phantom/images/download.svg) ](https://bintray.com/websudos/oss-releases/phantom/_latestVersion)
 
+<a id="indexing-columns">Indexing columns</a>
+==========================================
+<a href="#table-of-contents">back to top</a>
+
+phantom uses a specific set of traits to enforce more advanced Cassandra limitations and schema rules at compile time.
+Instead of waiting for Cassandra to tell you you've done bad things, phantom won't let you compile them, saving you a lot of time.
+
+The error messages you get when your model is off with respect to Cassandra rules is not particularly helpful and we are working on a better builder to allow
+ for better error messages. Until then, if you see things like:
+
+```scala
+
+import com.websudos.phantom.dsl._
+
+case class Student(id: UUID, name: String)
+
+class Students extends CassandraTable[Students, Student] {
+  object id extends UUIDColumn(this) with PartitionKey[UUID]
+  object name extends StringColumn(this)
+
+  def fromRow(row: Row): Student = {
+    Student(id(row), name(row))
+  }
+}
+
+object Students extends Students with Connector {
+
+  /**
+   * The below code will result in a compilation error phantom produces by design.
+   * This behaviour is not only correct with respect to CQL but also intended by the implementation.
+   *
+   * The reason why it won't compile is because the "name" column is not an index in the "Students" table, which means using "name" in a "where" clause is
+   * invalid CQL. Phantom prevents you from running most invalid queries by simply giving you a compile time error instead.
+   */
+  def getByName(name: String): Future[Option[Student]] = {
+    select.where(_.name eqs name).one()
+  }
+}
+```
+
+The compilation error message for the above looks something like this:
+
+```scala
+ value eqs is not a member of object x$9.name
+```
+
+Might seem overly mysterious to start with, but the logic is simple. There is no implicit conversion in scope to convert your non-indexed column to a ```QueryColumn```. If you don't have an index, you can't query.
+
+```scala
+  Students.update.where(_.id eqs someId).onlyIf(_.name is "test")
+```
+
 <a id="partition-key">PartitionKey</a>
 ==============================================
 <a href="#table-of-contents">back to top</a>
