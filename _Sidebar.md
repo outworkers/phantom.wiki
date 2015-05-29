@@ -1,5 +1,5 @@
 <ul>
-  <li><a href="https://github.com/websudos/phantom/wiki/Tutorials,-issues-and-feature-requests.">Tutorials, issues and questions</a></li>
+  <li><a href="https://github.com/websudos/phantom/wiki/Tutorials,-issues-and-feature-requests.">Issues and questions</a></li>
   <li><a href="#adopters">Adopters</a></li>
   <li><a href="#roadmap">Roadmap</a></li>
   <li><a href="#learning-phantom">Tutorials on phantom and Cassandra</a></li>
