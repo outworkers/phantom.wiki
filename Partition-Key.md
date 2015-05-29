@@ -2,7 +2,6 @@
 
 <a id="indexing-columns">Indexing columns</a>
 ==========================================
-<a href="#table-of-contents">back to top</a>
 
 phantom uses a specific set of traits to enforce more advanced Cassandra limitations and schema rules at compile time.
 Instead of waiting for Cassandra to tell you you've done bad things, phantom won't let you compile them, saving you a lot of time.
@@ -54,7 +53,6 @@ Might seem overly mysterious to start with, but the logic is simple. There is no
 
 <a id="partition-key">PartitionKey</a>
 ==============================================
-<a href="#table-of-contents">back to top</a>
 
 This is the default partitioning key of the table, telling Cassandra how to divide data into partitions and store them accordingly.
 You must define at least one partition key for a table. Phantom will gently remind you of this with a fatal error.
@@ -69,7 +67,6 @@ Using more than one ```PartitionKey[T]``` in your schema definition will output 
 
 <a id="primary-key">PrimaryKey</a>
 ==============================================
-<a href="#table-of-contents">back to top</a>
 
 As it's name says, using this will mark a column as ```PrimaryKey```. Using multiple values will result in a Compound Value.
 The first ```PrimaryKey``` is used to partition data. phantom will force you to always define a ```PartitionKey``` so you don't forget
@@ -83,7 +80,6 @@ You can only query with a full primary key, even if it's compound. phantom can't
 
 <a id="secondary-index">SecondaryIndex</a>
 ==============================================
-<a href="#table-of-contents">back to top</a>
 
 This is a SecondaryIndex in Cassandra. It can help you enable querying really fast, but it's not exactly high performance.
 It's generally best to avoid it, we implemented it to show off what good guys we are.
@@ -93,7 +89,6 @@ However, don't forget to ```allowFiltering``` for such queries, otherwise C* wil
 
 <a id="clustering-order">ClusteringOrder</a>
 =================================================
-<a href="#table-of-contents">back to top</a>
 
 This can be used with either ```java.util.Date``` or ```org.joda.time.DateTime```. It tells Cassandra to store records in a certain order based on this field.
 
