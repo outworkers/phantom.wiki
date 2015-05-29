@@ -3,8 +3,8 @@
   <li><a href="https://github.com/websudos/phantom/wiki">Adopters</a></li>
   <li><a href="#roadmap">Roadmap</a></li>
   <li><a href="#learning-phantom">Tutorials on phantom and Cassandra</a></li>
-  <li><a href="#commercial-support">Commercial support</a></li>
-  <li><a href="#integrating-phantom-in-your-project">Using phantom in your project</a></li>
+  <li><a href="https://github.com/websudos/phantom/wiki/Commercial-support-and-enterprise-version">Commercial support</a></li>
+  <li><a href="https://github.com/websudos/phantom/wiki/Integrating-phantom-in-your-project">Using phantom in your project</a></li>
 
 <li>
   <p>Phantom columns</p>
