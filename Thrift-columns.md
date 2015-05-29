@@ -6,7 +6,7 @@ Integrating Thrift columns
 
 To use Thrift columns, first and foremost you need a dependency on `phantom-thrift`. The Thrift module has no explicit dependency on any Apache Thrift library and instead allows Twitter Scrooge, the real underlying serialization mechanism for Apache Thrift, to set the version it needs.
 
-Scrooge is a very powerful integration tool for Scala services built atop Twitter Finagle and Apache Thrift and has the ability to automatically generate entire server and client applications from a simple IDL, and mixing that with a Phantom/Cassandra database store will help you build a very powerful distributed system with minimal effort. Read more about (Twitter Scrooge)[https://github.com/twitter/scrooge].
+Scrooge is a very powerful integration tool for Scala services built atop Twitter Finagle and Apache Thrift and has the ability to automatically generate entire server and client applications from a simple IDL, and mixing that with a Phantom/Cassandra database store will help you build a very powerful distributed system with minimal effort. Read more about [Twitter Scrooge](https://github.com/twitter/scrooge).
 
 ```scala
 
