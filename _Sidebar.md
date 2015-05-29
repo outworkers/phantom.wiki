@@ -26,7 +26,6 @@
         <li><a href="https://github.com/websudos/phantom/wiki/Indexesy#clusteringorder">ClusteringOrder</a></li>
       </ul>
     </li>
-    <li><a href="#thrift-columns">Thrift columns</a></li>
   </ul>
 </li>
 <li><a href="#data-modeling-with-phantom">Data modeling with phantom</a></li>
@@ -54,21 +53,10 @@
     <li><a href="#twitter-futures-examples">Examples with Twitter Futures</a></li>
   </ul>
   
-<li>
 
-  <ul>
-    <p>Cassandra indexing</p>
-    <li><a href="#partition-tokens">Using partition tokens</a></li>
-    <li><a href="#partition-token-operators">Partition token operators</a></li>
-    <li><a href="#compound-keys">Compound Keys</a></li>
-    <li><a href="#composite-keys">Composite Keys</a></li>
-    <li><a href="#time-series">Cassandra Time Series and ClusteringOrder</a></li>
-    <li><a href="#secondary-keys">Secondary Keys</a></li>
-  </ul>
-
-<li><a href="https://github.com/websudos/phantom/wiki/Asynchronous-iterators">Asynchronous iterators</a></li>
+<li><a href="https://github.com/websudos/phantom/wiki/Asynchronous-iterators">Asynchronous iterators</a</li>
 <li><a href="https://github.com/websudos/phantom/wiki/Batch-statements">Batch statements</a></li>
-<li><a href="#thrift-integration">Thrift integration</a></li>
+<li><a href="https://github.com/websudos/phantom/wiki/Thrift-columns">Thrift integration</a></li>
 
 <li>
   <p><a href="apache-zookeeper-integration">Apache ZooKeeper integration</a></p>
