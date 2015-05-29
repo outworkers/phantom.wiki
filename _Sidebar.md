@@ -66,7 +66,7 @@
     <li><a href="#secondary-keys">Secondary Keys</a></li>
   </ul>
 
-<li><a href="#async-iterators">Asynchronous iterators</a></li>
+<li><a href="https://github.com/websudos/phantom/wiki/Asynchronous-iterators">Asynchronous iterators</a></li>
 <li><a href="https://github.com/websudos/phantom/wiki/Batch-statements">Batch statements</a></li>
 <li><a href="#thrift-integration">Thrift integration</a></li>
 
