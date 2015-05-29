@@ -58,15 +58,7 @@
 <li><a href="https://github.com/websudos/phantom/wiki/Batch-statements">Batch statements</a></li>
 <li><a href="https://github.com/websudos/phantom/wiki/Thrift-columns">Thrift integration</a></li>
 
-<li>
-  <p><a href="apache-zookeeper-integration">Apache ZooKeeper integration</a></p>
-  <ul>
-    <li><a href="#zookeeper-connectors">ZooKeeper connectors</a></li>
-    <li><a href="#the-simple-cassandra-connector">The simple Cassandra connector</a></li>
-    <li><a href="#the-default-zookeeper-connector-and-default-zookeeper-manager">The DefaultZooKeeperConnector and DefaultZooKeeperManager</a></li>
-    <li><a href="#using-a-zookeeper-instance">Using a ```com.websudos.util.zookeeper.ZooKeeperInstance```</a></li>
-  </ul>
-</li>
+<li><a href="https://github.com/websudos/phantom/wiki/ZooKeeper-integration">Apache ZooKeeper integration</a></li>
 
 <li>
   <p><a href="#testing-utilities">The phantom testkit</a></p>
