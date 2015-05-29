@@ -40,3 +40,22 @@ You generally use these to store collections(small number of items), not big thi
 | ThriftListColumn.&lt;type&gt;       | list&lt;text&gt;        |
 | ThriftSetColumn.&lt;type&gt;        | set&lt;text&gt;         |
 | ThriftMapColumn.&lt;type, type&gt;  | map&lt;text, text&gt;   |
+
+
+
+Example
+=======
+
+An example is already available in the Thrift test module, but you can review a simple IDL definition here as well.
+
+```thrift
+namespace java com.websudos.phantom.sample.ExampleModel
+
+stuct ExampleModel {
+  1: required i32 id,
+  2: required string name,
+  3: required Map&lt;string, string&gt; props,
+  4: required i32 timestamp
+  5: optional i32 test
+}
+```
