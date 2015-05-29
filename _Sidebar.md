@@ -17,17 +17,11 @@
     <li><a href="https://github.com/websudos/phantom/wiki/Collection-operators#set-operators">Set operators</a></li>
     <li><a href="https://github.com/websudos/phantom/wiki/Collection-operators#map-operators">Map operators</a></li>
     <li><a href="#automated-schema-generation">Automated schema generation</a></li>
-    <li>
-      <p><a href="https://github.com/websudos/phantom/wiki/Partition-Key#indexing-columns">Indexing columns</a></p>
-      <ul>
-        <li><a href="https://github.com/websudos/phantom/wiki/Indexes#partition-key">PartitionKey</a></li>
-        <li><a href="https://github.com/websudos/phantom/wiki/Indexes#primary-key">PrimaryKey</a></li>
-        <li><a href="https://github.com/websudos/phantom/wiki/Indexesy#secondary-index">SecondaryIndex</a></li>
-        <li><a href="https://github.com/websudos/phantom/wiki/Indexesy#clusteringorder">ClusteringOrder</a></li>
-      </ul>
-    </li>
+    <li><a href="https://github.com/websudos/phantom/wiki/Partition-Key#indexing-columns">Indexing columns</a></li>
   </ul>
 </li>
+</ul>
+
 <li><a href="#data-modeling-with-phantom">Data modeling with phantom</a></li>
 <li>
   <p><a href="#querying-with-phantom">Querying with phantom</a></p>
