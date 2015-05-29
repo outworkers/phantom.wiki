@@ -55,19 +55,12 @@
 <li><a href="https://github.com/websudos/phantom/wiki/ZooKeeper-integration">Apache ZooKeeper integration</a></li>
 
 <li>
-  <p><a href="#testing-utilities">The phantom testkit</a></p>
+  <p><a href="https://github.com/websudos/phantom/wiki/Testing-with-phantom-teskit">The phantom testkit</a></p>
   <ul>
-    <li><a href="#auto-embedded-cassandra">Auto-embeddeded Cassandra</a></li>
-    <li><a href="#using-the-default-suite">Using the default PhantomCassandraSuite to write tests</a></li>
-    <li><a href="#using-the-automated-tools">Using the phantom manager to create and truncate tables</a></li>
-    <li>
-      <p><a href="#running-tests">Running the tests locally</a></p>
-      <ul>
-        <li><a href="#scalatest-support">ScalaTest support</a></li>
-        <li><a href="#specs2-support">Specs2 support</a></li>
-      </ul>
-  </ul>
-</li>
+    <li><a href="https://github.com/websudos/phantom/wiki/Testing-with-phantom-teskit#auto-embedded-cassandra">Auto-embeddeded Cassandra</a></li>
+    <li><a href="https://github.com/websudos/phantom/wiki/Testing-with-phantom-teskit#using-the-default-suite">Using the default suite to write tests</a></li>
+    <li><a href="https://github.com/websudos/phantom/wiki/Testing-with-phantom-teskit#using-the-automated-tools">Using the phantom manager</a></li>
+    <li><a href="https://github.com/websudos/phantom/wiki/Testing-with-phantom-teskit#running-tests">Running the tests locally</a></li>
 
 <li><a href="#contributors">Contributing to phantom</a></li>
 <li><a href="#using-gitflow">Using GitFlow as a branching model</a></li>
