@@ -12,10 +12,10 @@
     <li><a href="https://github.com/websudos/phantom/wiki/Primitive-columns">Primitive columns</a></li>
     <li><a href="https://github.com/websudos/phantom/wiki/Optional-primitive-columns">Optional primitive columns</a></li>
     <li><a href="https://github.com/websudos/phantom/wiki/Collection-columns">Collection columns</a></li>
-    <li><a href="#collections-and-operators">Collection operators</a></li>
-    <li><a href="#list-operators">List operators</a></li>
-    <li><a href="#set-operators">Set operators</a></li>
-    <li><a href="#map-operators">Map operators</a></li>
+    <li><a href="https://github.com/websudos/phantom/wiki/Collection-operators#collections-and-operators">Collection operators</a></li>
+    <li><a href="https://github.com/websudos/phantom/wiki/Collection-operators#list-operators">List operators</a></li>
+    <li><a href="https://github.com/websudos/phantom/wiki/Collection-operators#set-operators">Set operators</a></li>
+    <li><a href="https://github.com/websudos/phantom/wiki/Collection-operators#map-operators">Map operators</a></li>
     <li><a href="#automated-schema-generation">Automated schema generation</a></li>
     <li>
       <p><a href="#indexing-columns">Indexing columns</a></p>
