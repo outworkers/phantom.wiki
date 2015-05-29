@@ -48,9 +48,9 @@
   <ul>
     <p>Basic query examples</p>
     <li><a href="#query-api">Query API</a></li>
-    <li><a href="#scala-futures">Using Scala Futures to query</a></li>
+    <li><a href="#scala-futures">Using Scala Futures</a></li>
     <li><a href="#scala-futures-examples">Examples with Scala Futures</a></li>
-    <li><a href="#twitter-futures">Using Twitter Futures to query</a></li>
+    <li><a href="#twitter-futures">Using Twitter Futures</a></li>
     <li><a href="#twitter-futures-examples">Examples with Twitter Futures</a></li>
   </ul>
   
