@@ -122,3 +122,30 @@ This can be used with either ```java.util.Date``` or ```org.joda.time.DateTime``
 
 An example might be: ```object timestamp extends DateTimeColumn(this) with ClusteringOrder[DateTime] with Ascending```
 To fully define a clustering column, you MUST also mixin either ```Ascending``` or ```Descending``` to indicate the sorting order.
+
+<a id="compound-keys">Compound keys</a>
+=======================================
+<a href="#table-of-contents">back to top</a>
+
+Phantom also supports using Compound keys out of the box. The schema can once again by auto-generated.
+
+A table can have only one ```PartitionKey``` but several ```PrimaryKey``` definitions. Phantom will use these keys to build a compound value. Example scenario, with the compound key: ```(id, timestamp, name)```
+
+```scala
+
+import com.websudos.phantom.dsl._
+
+sealed class ExampleRecord3 extends CassandraTable[ExampleRecord3, ExampleModel] {
+
+  object id extends UUIDColumn(this) with PartitionKey[UUID]
+  object order_id extends LongColumn(this) with ClusteringOrder[Long] with Descending
+  object timestamp extends DateTimeColumn(this) with PrimaryKey[DateTime]
+  object name extends StringColumn(this) with PrimaryKey[String]
+  object props extends MapColumn[ExampleRecord2, ExampleRecord, String, String](this)
+  object test extends OptionalIntColumn(this)
+
+  override def fromRow(row: Row): ExampleModel = {
+    ExampleModel(id(row), name(row), props(row), timestamp(row), test(row));
+  }
+}
+```
