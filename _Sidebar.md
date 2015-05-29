@@ -67,16 +67,7 @@
   </ul>
 
 <li><a href="#async-iterators">Asynchronous iterators</a></li>
-<li>
-  <p>Batch statements</p>
-  <ul>
-    <li><a href="#logged-batch-statements">LOGGED Batch statements</a></li>
-    <li><a href="#counter-batch-statements">COUNTER Batch statements</a></li>
-    <li><a href="logged-batch-statements">UNLOGGED Batch statements</a></li>
-  </ul>
-</li>
-
-
+<li><a href="https://github.com/websudos/phantom/wiki/Batch-statements">Batch statements</a></li>
 <li><a href="#thrift-integration">Thrift integration</a></li>
 
 <li>
