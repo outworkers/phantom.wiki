@@ -94,3 +94,34 @@ This can be used with either ```java.util.Date``` or ```org.joda.time.DateTime``
 
 An example might be: ```object timestamp extends DateTimeColumn(this) with ClusteringOrder[DateTime] with Ascending```
 To fully define a clustering column, you MUST also mixin either ```Ascending``` or ```Descending``` to indicate the sorting order.
+
+<a id="secondary-keys">CQL 3 Secondary Keys</a>
+===============================================
+<a href="#table-of-contents">back to top</a>
+
+When you want to use a column in a ```where``` clause, you need an index on it. Cassandra data modeling is out of the scope of this writing, 
+but phantom offers ```com.websudos.phantom.keys.Index``` to enable querying.
+
+The CQL 3 schema for secondary indexes can also be auto-generated with ```ExampleRecord4.create()```.
+
+```SELECT``` is the only query you can perform with an ```Index``` column. This is a Cassandra limitation. The relevant tests are found [here](https://github.com/websudos/phantom/blob/develop/phantom-dsl/src/test/scala/com/websudos/phantom/builder/query/db/specialized/SecondaryIndexTest.scala).
+
+
+```scala
+
+import com.websudos.phantom.dsl._
+
+sealed class ExampleRecord4 extends CassandraTable[ExampleRecord4, ExampleModel] {
+
+  object id extends UUIDColumn(this) with PartitionKey[UUID]
+  object order_id extends LongColumn(this) with ClusteringOrder[Long] with Descending
+  object timestamp extends DateTimeColumn(this) with Index[DateTime]
+  object name extends StringColumn(this) with Index[String]
+  object props extends MapColumn[ExampleRecord2, ExampleRecord, String, String](this)
+  object test extends OptionalIntColumn(this)
+
+  override def fromRow(row: Row): ExampleModel = {
+    ExampleModel(id(row), name(row), props(row), timestamp(row), test(row));
+  }
+}
+```
