@@ -127,7 +127,6 @@ can either be running locally or auto-spawned if none is found, pick one of the 
 
 <a id="auto-embedded-cassandra">Auto-embedded Cassandra</a>
 ===========================================================
-<a href="#table-of-contents">back to top</a>
 
 Phantom spares you of the trouble to spawn your own Cassandra server during tests. The implementation of this is based on the [cassandra-unit]
 (https://github.com/jsevellec/cassandra-unit) project. Phantom will automatically pick the right version of Cassandra, 
@@ -139,7 +138,6 @@ covered by the latest phantom release and used for embedding is written at the v
 
 <a id="running-the-tests-locally">Running the tests locally</a>
 ==================================================
-<a href="#table-of-contents">back to top</a>
 
 phantom uses the ```phantom-testkit``` module to run tests without a local Cassandra server running.
 There are no pre-requisites for running the tests. Phantom will automatically load an Embedded Cassandra with the right version, 
