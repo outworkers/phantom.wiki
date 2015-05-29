@@ -20,10 +20,10 @@
     <li>
       <p><a href="https://github.com/websudos/phantom/wiki/Partition-Key#indexing-columns">Indexing columns</a></p>
       <ul>
-        <li><a href="https://github.com/websudos/phantom/wiki/Partition-Key#partition-key">PartitionKey</a></li>
-        <li><a href="https://github.com/websudos/phantom/wiki/Partition-Key#primary-key">PrimaryKey</a></li>
-        <li><a href="https://github.com/websudos/phantom/wiki/Partition-Key#secondary-index">SecondaryIndex</a></li>
-        <li><a href="https://github.com/websudos/phantom/wiki/Partition-Key#clustering-order">ClusteringOrder</a></li>
+        <li><a href="https://github.com/websudos/phantom/wiki/Indexes#partition-key">PartitionKey</a></li>
+        <li><a href="https://github.com/websudos/phantom/wiki/Indexes#primary-key">PrimaryKey</a></li>
+        <li><a href="https://github.com/websudos/phantom/wiki/Indexesy#secondary-index">SecondaryIndex</a></li>
+        <li><a href="https://github.com/websudos/phantom/wiki/Indexesy#clusteringorder">ClusteringOrder</a></li>
       </ul>
     </li>
     <li><a href="#thrift-columns">Thrift columns</a></li>
