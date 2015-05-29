@@ -11,7 +11,6 @@ All operators will be available in an update query, specifically:
 
 <a id="list-operators">List operators</a>
 ==========================================
-<a href="#table-of-contents">back to top</a>
 
 Examples in [ListOperatorsTest.scala](https://github.com/websudos/phantom/blob/develop/phantom-dsl/src/test/scala/com/websudos/phantom/builder/query/db/crud/ListOperatorsTest.scala).
 
@@ -27,7 +26,6 @@ Examples in [ListOperatorsTest.scala](https://github.com/websudos/phantom/blob/d
 
 <a id="set-operators">Set operators</a>
 =======================================
-<a href="#table-of-contents">back to top</a>
 
 Sets have a better performance than lists, as the Cassandra documentation suggests.
 Examples in [SetOperationsTest.scala](https://github.com/websudos/phantom/blob/develop/phantom-dsl/src/test/scala/com/websudos/phantom/builder/query/db/crud/SetOperationsTest.scala).
@@ -42,7 +40,6 @@ Examples in [SetOperationsTest.scala](https://github.com/websudos/phantom/blob/d
 
 <a id="map-operators">Map operators</a>
 =======================================
-<a href="#table-of-contents">back to top</a>
 
 Both the key and value types of a Map must be Cassandra primitives.
 Examples in [MapOperationsTest.scala](https://github.com/websudos/phantom/blob/develop/phantom-dsl/src/test/scala/com/websudos/phantom/builder/query/db/crud/MapOperationsTest.scala):
