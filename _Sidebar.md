@@ -42,7 +42,7 @@
 
 <li><a href="https://github.com/websudos/phantom/wiki/Asynchronous-iterators">Asynchronous iterators</a</li>
 <li><a href="https://github.com/websudos/phantom/wiki/Batch-statements">Batch statements</a></li>
-<li><a href="https://github.com/websudos/phantom/wiki/Thrift-columns">Thrift integration</a></li>
+<li><a href="https://github.com/websudos/phantom/wiki/Thrift-columns">Apache Thrift integration</a></li>
 
 <li><a href="https://github.com/websudos/phantom/wiki/ZooKeeper-integration">Apache ZooKeeper integration</a></li>
 
