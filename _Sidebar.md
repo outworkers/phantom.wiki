@@ -10,11 +10,11 @@
   <li><a href="https://github.com/websudos/phantom/wiki/Optional-primitive-columns">Optional primitive columns</a></li>
   <li><a href="https://github.com/websudos/phantom/wiki/Collection-columns">Collection columns</a></li>
   <li><a href="https://github.com/websudos/phantom/wiki/Collection-operators#collections-and-operators">Collection operators</a></li>
-  <li><a href="#automated-schema-generation">Automated schema generation</a></li>
+  <li><a href="https://github.com/websudos/phantom/wiki/Automated-schema-generation">Automated schema generation</a></li>
   <li><a href="https://github.com/websudos/phantom/wiki/Indexes">Indexing columns</a></li>
 </ul>
 
-<li><a href="#data-modeling-with-phantom">Data modeling with phantom</a></li>
+<li><a href="https://github.com/websudos/phantom/wiki/Data-modelling">Data modeling with phantom</a></li>
 <li>
   <p><a href="#querying-with-phantom">Querying with phantom</a></p>
   <ul>
@@ -53,8 +53,3 @@
     <li><a href="https://github.com/websudos/phantom/wiki/Testing-with-phantom-teskit#using-the-default-suite">Using the default suite to write tests</a></li>
     <li><a href="https://github.com/websudos/phantom/wiki/Testing-with-phantom-teskit#using-the-automated-tools">Using the phantom manager</a></li>
     <li><a href="https://github.com/websudos/phantom/wiki/Testing-with-phantom-teskit#running-tests">Running the tests locally</a></li>
-
-<li><a href="#contributors">Contributing to phantom</a></li>
-<li><a href="#using-gitflow">Using GitFlow as a branching model</a></li>
-<li><a href="#scala-style-guidelines">Scala style guidelines for contributions</a></li>
-<li><a href="#copyright">Copyright</a></li>
