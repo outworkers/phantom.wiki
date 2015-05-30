@@ -51,11 +51,45 @@ An example is already available in the Thrift test module, but you can review a 
 ```thrift
 namespace java com.websudos.phantom.sample.ExampleModel
 
-stuct ExampleModel {
-  1: required i32 id,
-  2: required string name,
-  3: required Map<string, string> props,
-  4: required i32 timestamp
-  5: optional i32 test
+struct SampleModel {
+    1: required string id,
+    2: required string name,
+    3: optional string description
 }
+```
+
+The above model is accompanied by a Cassandra table.
+
+```scala
+import com.websudos.phantom.dsl._
+import com.websudos.phantom.thrift._
+
+// Sample model here comes from the Thrift struct definition.
+// The IDL is available in phantom-example/src/main/thrift.
+case class SampleRecord(
+  stuff: String,
+  someList: List[String],
+  thriftModel: SampleModel
+)
+
+sealed class ThriftTable extends CassandraTable[ThriftTable,  SampleRecord] {
+  object id extends UUIDColumn(this) with PartitionKey[UUID]
+  object stuff extends StringColumn(this)
+  object someList extends ListColumn[ThriftTable, SampleRecord, String](this)
+
+
+  // As you can see, com.websudos.phantom will use a compact Thrift serializer.
+  // And store the records as strings in Cassandra.
+  object thriftModel extends ThriftColumn[ThriftTable, SampleRecord, SampleModel](this) {
+    def serializer = new CompactThriftSerializer[SampleModel] {
+      override def codec = SampleModel
+    }
+  }
+
+  def fromRow(r: Row): SampleRecord = {
+    SampleRecord(stuff(r), someList(r), thriftModel(r))
+  }
+}
+
+object ThriftTable extends ThriftTable with ExampleConnector
 ```
