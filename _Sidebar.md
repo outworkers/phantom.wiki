@@ -46,10 +46,4 @@
 
 <li><a href="https://github.com/websudos/phantom/wiki/ZooKeeper-integration">Apache ZooKeeper integration</a></li>
 
-<li>
-  <p><a href="https://github.com/websudos/phantom/wiki/Testing-with-phantom-teskit">The phantom testkit</a></p>
-  <ul>
-    <li><a href="https://github.com/websudos/phantom/wiki/Testing-with-phantom-teskit#auto-embedded-cassandra">Auto-embeddeded Cassandra</a></li>
-    <li><a href="https://github.com/websudos/phantom/wiki/Testing-with-phantom-teskit#using-the-default-suite">Using the default suite to write tests</a></li>
-    <li><a href="https://github.com/websudos/phantom/wiki/Testing-with-phantom-teskit#using-the-automated-tools">Using the phantom manager</a></li>
-    <li><a href="https://github.com/websudos/phantom/wiki/Testing-with-phantom-teskit#running-tests">Running the tests locally</a></li>
+<li><a href="https://github.com/websudos/phantom/wiki/Testing-with-phantom-teskit">The phantom testkit</a></li>
