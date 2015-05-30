@@ -6,17 +6,12 @@
   <li><a href="https://github.com/websudos/phantom/wiki/Commercial-support-and-enterprise-version">Commercial support</a></li>
   <li><a href="https://github.com/websudos/phantom/wiki/Integrating-phantom-in-your-project">Using phantom in your project</a></li>
 
-<li>
-  <p>Phantom columns</p>
-  <ul>
-    <li><a href="https://github.com/websudos/phantom/wiki/Primitive-columns">Primitive columns</a></li>
-    <li><a href="https://github.com/websudos/phantom/wiki/Optional-primitive-columns">Optional primitive columns</a></li>
-    <li><a href="https://github.com/websudos/phantom/wiki/Collection-columns">Collection columns</a></li>
-    <li><a href="https://github.com/websudos/phantom/wiki/Collection-operators#collections-and-operators">Collection operators</a></li>
-    <li><a href="#automated-schema-generation">Automated schema generation</a></li>
-    <li><a href="https://github.com/websudos/phantom/wiki/Indexes">Indexing columns</a></li>
-  </ul>
-</li>
+  <li><a href="https://github.com/websudos/phantom/wiki/Primitive-columns">Primitive columns</a></li>
+  <li><a href="https://github.com/websudos/phantom/wiki/Optional-primitive-columns">Optional primitive columns</a></li>
+  <li><a href="https://github.com/websudos/phantom/wiki/Collection-columns">Collection columns</a></li>
+  <li><a href="https://github.com/websudos/phantom/wiki/Collection-operators#collections-and-operators">Collection operators</a></li>
+  <li><a href="#automated-schema-generation">Automated schema generation</a></li>
+  <li><a href="https://github.com/websudos/phantom/wiki/Indexes">Indexing columns</a></li>
 </ul>
 
 <li><a href="#data-modeling-with-phantom">Data modeling with phantom</a></li>
