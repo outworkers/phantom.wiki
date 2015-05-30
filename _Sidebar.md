@@ -15,30 +15,7 @@
 </ul>
 
 <li><a href="https://github.com/websudos/phantom/wiki/Data-modelling">Data modeling with phantom</a></li>
-<li>
-  <p><a href="#querying-with-phantom">Querying with phantom</a></p>
-  <ul>
-    <li><a href="#common-query-methods">Common query methods</a></li>
-    <li><a href="#select-queries">SELECT queries</a></li>
-    <li><a href="#partial-select-queries">Partial SELECT queries</a></li>
-    <li><a href="#where-and-operators">WHERE and AND clause operators</a></li>
-    <li><a href="#create-queries">CREATE queries</a></li>
-    <li><a href="#insert-queries">INSERT queries</a></li>
-    <li><a href="#update-queries">UPDATE queries</a></li>
-    <li><a href="#delete-queries">DELETE queries</a></li>
-    <li><a href="#alter-queries">ALTER queries</a></li>
-    <li><a href="#truncate-queries">TRUNCATE queries</a></li>
-  </ul>
-  
-  <ul>
-    <p>Basic query examples</p>
-    <li><a href="#query-api">Query API</a></li>
-    <li><a href="#scala-futures">Using Scala Futures</a></li>
-    <li><a href="#scala-futures-examples">Examples with Scala Futures</a></li>
-    <li><a href="#twitter-futures">Using Twitter Futures</a></li>
-    <li><a href="#twitter-futures-examples">Examples with Twitter Futures</a></li>
-  </ul>
-  
+<li><a href="https://github.com/websudos/phantom/wiki/Querying">Querying with phantom</a></li>
 
 <li><a href="https://github.com/websudos/phantom/wiki/Asynchronous-iterators">Asynchronous iterators</a</li>
 <li><a href="https://github.com/websudos/phantom/wiki/Batch-statements">Batch statements</a></li>
