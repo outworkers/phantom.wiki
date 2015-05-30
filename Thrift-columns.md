@@ -54,7 +54,7 @@ namespace java com.websudos.phantom.sample.ExampleModel
 stuct ExampleModel {
   1: required i32 id,
   2: required string name,
-  3: required Map&lt;string, string&gt; props,
+  3: required Map<string, string> props,
   4: required i32 timestamp
   5: optional i32 test
 }
