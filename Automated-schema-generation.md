@@ -9,6 +9,7 @@ Replication strategies and more advanced features are not yet available in phant
 
 import scala.concurrent.Await
 import scala.concurrent.duration._
+import com.websudos.phantom.dsl._
 
 Await.result(ExampleRecord.create().future(), 5000 millis)
 ```
