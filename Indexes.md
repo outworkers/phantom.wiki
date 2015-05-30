@@ -149,3 +149,46 @@ sealed class ExampleRecord3 extends CassandraTable[ExampleRecord3, ExampleModel]
   }
 }
 ```
+
+<a id="partition-tokens">Partition tokens</a>
+==============================================
+<a href="#table-of-contents">back to top</a>
+
+```scala
+
+import scala.concurrent.Await
+import scala.concurrent.duration._
+import com.websudos.phantom.dsl._
+
+sealed class ExampleRecord2 extends CassandraTable[ExampleRecord2, ExampleModel] {
+
+  object id extends UUIDColumn(this) with PartitionKey[UUID]
+  object order_id extends LongColumn(this) with ClusteringOrder[Long] with Descending
+  object timestamp extends DateTimeColumn(this)
+  object name extends StringColumn(this)
+  object props extends MapColumn[ExampleRecord2, ExampleRecord, String, String](this)
+  object test extends OptionalIntColumn(this)
+
+  override def fromRow(row: Row): ExampleModel = {
+    ExampleModel(id(row), name(row), props(row), timestamp(row), test(row));
+  }
+}
+
+
+val orderedResult = Await.result(Articles.select.where(_.id gtToken one.get.id ).fetch, 5000 millis)
+
+```
+
+<a id="partition-token-operators">PartitionToken operators</a>
+===============================================================
+<a href="#table-of-contents">back to top</a>
+
+| Operator name      | Description                                                              |
+| ------------------ | ------------------------------------------------------------                                             |
+| eqsToken           | The "equals" operator. Will match if the objects are equal                                               |
+| gtToken            | The "greater than" operator. Will match a the record is greater than the argument                        |
+| gteToken           | The "greater than or equals" operator. Will match a the record is greater than the argument              |
+| ltToken            | The "lower than" operator. Will match a the record that is less than the argument and exists             |
+| lteToken           | The "lower than or equals" operator. Will match a the record that is less than the argument              |
+
+For more details on how to use Cassandra partition tokens, see [SkipRecordsByToken.scala](https://github.com/websudos/phantom/blob/develop/phantom-dsl/src/test/scala/com/websudos/phantom/base/SkipRecordsByToken.scala)
