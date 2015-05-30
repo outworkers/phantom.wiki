@@ -12,7 +12,7 @@
   <li><a href="https://github.com/websudos/phantom/wiki/Collection-operators#collections-and-operators">Collection operators</a></li>
   <li><a href="https://github.com/websudos/phantom/wiki/Automated-schema-generation">Automated schema generation</a></li>
   <li><a href="https://github.com/websudos/phantom/wiki/Indexes">Indexing columns</a></li>
-</ul>
+
 
 <li><a href="https://github.com/websudos/phantom/wiki/Data-modelling">Data modeling with phantom</a></li>
 <li><a href="https://github.com/websudos/phantom/wiki/Querying">Querying with phantom</a></li>
@@ -24,3 +24,4 @@
 <li><a href="https://github.com/websudos/phantom/wiki/ZooKeeper-integration">Apache ZooKeeper integration</a></li>
 
 <li><a href="https://github.com/websudos/phantom/wiki/Testing-with-phantom-teskit">The phantom testkit</a></li>
+</ul>
