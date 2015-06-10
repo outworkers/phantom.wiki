@@ -21,4 +21,5 @@ Phantom Enterprise is an upgraded version of Phantom which includes several extr
 - Full online access to a complete set of phantom tutorials, accompanied by our direct support.
 - Advanced support for integrating phantom with Apache Spark.
 - A very powerful schema management framework called `phantom-migrations` which allows you not only to completely automate schema management and do it all in Scala, but also to let phantom automatically handle most use cases for you.
+- `phantom-autotables`, an advanced macro based framework which will auto-generate, auto-manage, and auto-migrate all your queries from case classes.
 - Full support for integration with Datastax Enterprise and Datastax Ops Center, including protocol level support for authentication, reporting, and much more.
