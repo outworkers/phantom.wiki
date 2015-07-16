@@ -49,3 +49,11 @@ If you include ```phantom-zookeeper```, make sure to add the following resolvers
 ```scala
 resolvers += "twitter-repo" at "http://maven.twttr.com"
 ```
+
+Spray users will probably be affected by a conflict in shapeless versions. To fix the conflict, add the following dependency to your build, which will allow you to use phantom and Spray together without any issues.
+
+```scala
+libraryDependencies ++= Seq(
+  "io.spray" %% "spray-routing-shapeless2" % SprayVersion
+)
+```
