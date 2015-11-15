@@ -52,10 +52,7 @@ This feature is well in progress and you can expect to see it live roughly at th
 
 Some of the cool features include automatic schema generation, fully type safe referencing of fields and inner members of UDTs and fully type safe querying.
 
-- Prepared statements
-
-By popular demand, a feature long overdue in phantom. The main reason is the underlying Java driver and the increased difficulty of guaranteeing type safety
-with prepared statements along with a nice DSL to get things done. Not to say it's impossible, this will be released after the new query builder emerges.
+- Prepared statements(available as of 1.15.0)
 
 - A new QueryBuilder(available as of 1.6.0)
 
