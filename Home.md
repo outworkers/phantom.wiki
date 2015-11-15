@@ -57,3 +57,5 @@ Some of the cool features include automatic schema generation, fully type safe r
 - A new QueryBuilder(available as of 1.6.0)
 
 - Zookeeper support(available as of 1.1.0).
+
+- Reactive streams support(available as of 1.15.0)
