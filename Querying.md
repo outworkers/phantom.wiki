@@ -17,16 +17,8 @@ The full list can be found in [CQLQuery.scala](https://github.com/websudos/phant
 
 | Method name                       | Description                                                                           |
 | --------------------------------- | ------------------------------------------------------------------------------------- |
-| ```tracing_=```                   | The Cassandra utility method. Enables or disables tracing.                            |
-| ```queryString```                 | Get the output CQL 3 query of a phantom query.                                        |
-| ```consistencyLevel```            | Retrieves the consistency level in use.                                               |
-| ```consistencyLevel_=```          | Sets the consistency level to use.                                                    |
-| ```retryPolicy```                 | Retrieves the RetryPolicy in use.                                                     |
-| ```retryPolicy_=```               | Sets the RetryPolicy to use.                                                          |
-| ```serialConsistencyLevel```      | Retrieves the serial consistency level in use.                                        |
-| ```serialConsistencyLevel_=```    | Sets the serial consistency level to use.                                             |
-| ```forceNoValues_=```             | Sets the serial consistency level to use.                                             |
-| ```routingKey```                  | Retrieves the Routing Key as a ByteBuffer.                                            |
+                                           |
+| ```consistencyLevel_=```          | Sets the consistency level to use.                                                  |
 
 
 <a id="select-queries">Select queries</a>
