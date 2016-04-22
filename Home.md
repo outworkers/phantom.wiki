@@ -12,15 +12,19 @@ but the more adopters our projects have, the more people from our company will a
 Adopters
 ========
 
-This is a list of companies that have embraced phantom as part of their technology stack and using it in production environments. Phantom is the official Scala driver for Apache Cassandra and Datastax Enterprise, developed by Websudos, Datastax Inc partners.
+This is a list of companies that have embraced phantom as part of their technology stack and using it in production environments. Phantom is the official Scala driver for Apache Cassandra and Datastax Enterprise, developed by Websudos, Datastax Inc partners. Phantom is nowadays the worldwide standard choice for integrating Cassandra in a Scala codebase.
 
 - [CreditSuisse](https://www.credit-suisse.com/global/en/)
 - [Pellucid Analytics](http://www.pellucid.com/)
 - [Sphonic](http://www.sphonic.com/)
-- [websudos](https://www.websudos.com/)
+- [outworkers](https://www.websudos.com/)
 - [Equens](http://www.equens.com/)
 - [VictorOps](http://www.victorops.com/)
 - [Socrata](http://www.socrata.com)
+- [Wincor Nixdorf](http://www.wincor-nixdorf.com/)
+- [Betfair](https://www.betfair.com)
+- [Zendesk](https://www.zendesk.com)
+- [Cake Solutions](http://www.cakesolutions.net)
 
 
 Commercial support
