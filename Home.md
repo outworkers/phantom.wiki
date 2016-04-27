@@ -57,6 +57,10 @@ adopters, please get in touch. We are very happy and eager to listen.
 
 - [x] Reactive streams support(available as of 1.15.0)
 
-- [] Improved DSL, complete separation of reactive streams into separate module(2.0.0)
+- Improved DSL, complete separation of reactive streams into separate module(2.0.0)
 
-- [] Further cleanup of build, making project more lightweight, separating Twitter primitives support into `phantom-finagle`. (2.0.0)
+- Further cleanup of build, making project more lightweight, separating Twitter primitives support into `phantom-finagle`. (2.0.0)
+
+- Deeper integration of CQL features, such as advanced `USING` clauses.(2.0.0)
+
+- Support for case sensitive Cassandra tables and keyspace names. (2.0.0)
