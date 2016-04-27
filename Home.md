@@ -49,17 +49,14 @@ Roadmap
 While dates are not fixed, we will use this list to tell you about our plans for the future. If you have great ideas about what could benefit all phantom 
 adopters, please get in touch. We are very happy and eager to listen.
 
-- User defined types
+- [x] Prepared statements(available as of 1.15.0)
 
-We are working closely around the latest features in the Datastax Java driver and Apache Cassandra 2.1 to offer a fully type safe DSL for user defined types.
-This feature is well in progress and you can expect to see it live roughly at the same time as the release of the Datastax 2.1 driver, planned for July 2014.
+- [x] A new QueryBuilder(available as of 1.6.0)
 
-Some of the cool features include automatic schema generation, fully type safe referencing of fields and inner members of UDTs and fully type safe querying.
+- [x] Zookeeper support(available as of 1.1.0).
 
-- Prepared statements(available as of 1.15.0)
+- [x] Reactive streams support(available as of 1.15.0)
 
-- A new QueryBuilder(available as of 1.6.0)
+- [] Improved DSL, complete separation of reactive streams into separate module(2.0.0)
 
-- Zookeeper support(available as of 1.1.0).
-
-- Reactive streams support(available as of 1.15.0)
+- [] Further cleanup of build, making project more lightweight, separating Twitter primitives support into `phantom-finagle`. (2.0.0)
