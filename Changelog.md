@@ -389,3 +389,39 @@ arguments is the only element that dictates serialization.
 - Removed contributor from the list.
 - Fixed changelog.
 - Fixed casing of word `KEYS` to `keys` to fit CQL variant.
+
+<a id="version-1.26.0">1.26.0</a>
+================================
+
+** Breaking changes **
+
+- Removed all Twitter libs and dependencies from the main DSL. References to `com.twitter.util` will no longer compile, and we have moved all the features of the old version to a new module called `phantom-finagle`. Support for Spools has also been move
+
+- Removed all Play dependencies from the main DSL project, moved all the implementation specific `fetchEnumerator` to the `phantom-reactive-streams` module. To use features such as `fetchEnumerator`, you will now need to use `import com.websudos.phantom.reactivestreams._`
+
+- Columns such as `SetColumn`, `MapColumn` or even `JsonColumn` no longer require providing the `Owner` and `Record` type parameters when defining the columns.
+
+Instead of:
+
+```scala
+
+import com.websudos.phantom.dsl._
+
+case class MyRecord(id: UUID, props: Map[String, String])
+
+class MyTable extends CassandraTable[MyTable, MyRecord] {
+  object id extends UUIDColumn(this) with PartitionKey[UUID]
+  object props extends MapColumn[MyTable, MyRecord, String, String](this)
+}
+
+// you can now simply type
+
+import com.websudos.phantom.dsl._
+
+case class MyRecord(id: UUID, props: Map[String, String])
+
+class MyTable extends CassandraTable[MyTable, MyRecord] {
+  object id extends UUIDColumn(this) with PartitionKey[UUID]
+  object props extends MapColumn[String, String](this)
+}
+```
