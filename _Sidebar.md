@@ -2,7 +2,9 @@
   <li><a href="https://github.com/websudos/phantom/wiki/Tutorials">Issues and questions</a></li>
   <li><a href="https://github.com/websudos/phantom/wiki#adopters">Adopters</a></li>
   <li><a href="https://github.com/websudos/phantom/wiki#roadmap">Roadmap</a></li>
+  <li><a href="https://github.com/websudos/phantom/wiki/changelog">Changelog</a></li>
   <li><a href="https://github.com/websudos/phantom/wiki/Tutorials">Tutorials</a></li>
+  <li><a href="https://github.com/websudos/phantom/wiki/changelog">Changelog</a></li>
   <li><a href="https://github.com/websudos/phantom/wiki/Commercial-support-and-enterprise-version">Commercial support</a></li>
   <li><a href="https://github.com/websudos/phantom/wiki/Integrating-phantom-in-your-project">Using phantom in your project</a></li>
 
