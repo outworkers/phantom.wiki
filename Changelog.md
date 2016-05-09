@@ -41,6 +41,7 @@ Changelog
     <li><a href="#version-1.25.0">1.25.0 - 29.03.2016</a></li>
     <li><a href="#version-1.25.1">1.25.1 - 29.03.2016</a></li>
     <li><a href="#version-1.25.2">1.25.2 - 04.04.2016</a></li>
+    <li><a href="#version-1.26.0">1.26.0 - 09.05.2016</a></li>
 </ul>
 
 
