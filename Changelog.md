@@ -394,7 +394,7 @@ arguments is the only element that dictates serialization.
 <a id="version-1.26.0">1.26.0</a>
 ================================
 
-** Breaking changes **
+Breaking changes
 
 - Removed all Twitter libs and dependencies from the main DSL. References to `com.twitter.util` will no longer compile, and we have moved all the features of the old version to a new module called `phantom-finagle`. Support for Spools has also been move
 
@@ -426,3 +426,14 @@ class MyTable extends CassandraTable[MyTable, MyRecord] {
   object props extends MapColumn[String, String](this)
 }
 ```
+
+<a id="version-1.26.1">1.26.1</a>
+================================
+
+- Added a new `Primitive.apply` method that produces necessary implicits for using enumeration columns as partition columns. Use `implicit val enumPrimtive = Primitive(SomeEnum)` to produce the necessary implicits for using an enumeration value inside a `select.where(_.enumCol eqs enumValue)`.
+
+- Moved the entire changelog to the Github Wiki, removed it from the repository.
+
+- Fixed badge link for Maven Central publishing, link is pointing to parent `phantom_2.10` project which is now no longer published.
+
+- Bumped Scala versions to `2.10.6` and `2.11.8` respectively.
