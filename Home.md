@@ -4,7 +4,7 @@ Reactive type-safe Scala driver for Apache Cassandra/Datastax Enterprise
 
 ![phantom](https://s3-eu-west-1.amazonaws.com/websudos/oss/logos/phantom.png "Outworkers Phantom")
 
-To stay up-to-date with our latest releases and news, follow us on Twitter: [@outworkers_uk](https://twitter.com/outworkers_uk).
+To stay up-to-date with our latest releases and news, follow us on Twitter: [@outworkers](https://twitter.com/outworkers_uk).
 
 If you use phantom, please consider adding your company to our list of adopters. Phantom is and will always be completely free and open source, 
 but the more adopters our projects have, the more people from our company will actively work to make them better.
@@ -32,7 +32,7 @@ Commercial support
 <a href="#table-of-contents">back to top</a>
 
 We, the people behind phantom run a software development house specialised in Scala and NoSQL. If you are after enterprise grade
-training or support for using phantom, [Websudos](http://websudos.com) is here to help!
+training or support for using phantom, [Outworkers](http://outworkers.com) is here to help!
 
 We offer a comprehensive range of elite Scala development services, including but not limited to:
 
@@ -40,8 +40,7 @@ We offer a comprehensive range of elite Scala development services, including bu
 - Remote contractors for hire
 - Advanced Scala and Cassandra training
 
-
-We are huge advocates of open source and we will open source every project we can! To read more about our OSS efforts, click [here](http://www.websudos.com/work).
+We are huge advocates of open source and we will open source every project we can! To read more about our OSS efforts, click [here](http://www.outworkers.com/work).
 
 Roadmap
 ========
@@ -57,10 +56,11 @@ adopters, please get in touch. We are very happy and eager to listen.
 
 - [x] Reactive streams support(available as of 1.15.0)
 
-- Improved DSL, complete separation of reactive streams into separate module(2.0.0)
+- [x] Improved DSL, complete separation of reactive streams into separate module(available as of 1.26.0)
 
-- Further cleanup of build, making project more lightweight, separating Twitter primitives support into `phantom-finagle`. (2.0.0)
+- [x] Further cleanup of build, making project more lightweight, separating Twitter primitives support into `phantom-finagle`. (1.26.0)
+
+- [x] Support for case sensitive Cassandra tables and keyspace names. (1.27.0)
 
 - Deeper integration of CQL features, such as advanced `USING` clauses.(2.0.0)
 
-- Support for case sensitive Cassandra tables and keyspace names. (2.0.0)
