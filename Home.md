@@ -31,7 +31,7 @@ Commercial support
 ===================
 <a href="#table-of-contents">back to top</a>
 
-We, the people behind phantom run a software development house specialised in Scala and NoSQL. If you are after enterprise grade
+We, the people behind phantom, run a software development house specialised in Scala and NoSQL. If you are after enterprise grade
 training or support for using phantom, [Outworkers](http://outworkers.com) is here to help!
 
 We offer a comprehensive range of elite Scala development services, including but not limited to:
