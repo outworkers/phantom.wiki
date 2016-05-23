@@ -1,12 +1,11 @@
-[![Build Status](https://travis-ci.org/websudos/phantom.svg?branch=develop)](https://travis-ci.org/websudos/phantom) [![Coverage Status](https://coveralls.io/repos/websudos/phantom/badge.svg)](https://coveralls.io/r/websudos/phantom) [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.websudos/phantom_2.10/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.websudos/phantom_2.10) [![Download](https://api.bintray.com/packages/websudos/oss-releases/phantom/images/download.svg) ](https://bintray.com/websudos/oss-releases/phantom/_latestVersion)
-
+[![Build Status](https://travis-ci.org/outworkers/phantom.svg?branch=develop)](https://travis-ci.org/outworkers/phantom) [![Coverage Status](https://coveralls.io/repos/outworkers/phantom/badge.svg)](https://coveralls.io/r/outworkers/phantom) [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.websudos/phantom-dsl_2.11/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.websudos/phantom-dsl_2.11) [![Bintray](https://api.bintray.com/packages/websudos/oss-releases/phantom/images/download.svg) ](https://bintray.com/websudos/oss-releases/phantom-dsl/_latestVersion)
 <a id="querying-with-phantom">Querying with Phantom</a>
 =======================================================
 <a href="#table-of-contents">back to top</a>
 
 The query syntax is inspired by the Foursquare Rogue library and aims to replicate CQL 3 as much as possible.
 
-Phantom works with both Scala Futures and Twitter Futures as first class citizens.
+Phantom works with both Scala Futures and Twitter Futures, the later being available as a separate module dependency and import via `"com.websudos" %% "phantom-finagle" % phantomVersion"` and `import com.websudos.phantom.finagle._`.
 
 
 <a id="common-query-methods">Common query methods</a>
@@ -55,18 +54,15 @@ Select queries are very straightforward and enforce most limitations at compile 
 ===================================================
 <a href="#table-of-contents">back to top</a>
 
-All partial select queries will return Tuples and are therefore limited to 22 fields.
-We haven't yet bothered to add more than 10 fields in the select, but you can always do a Pull Request.
-The file you are looking for is [here](https://github.com/websudos/phantom/blob/develop/phantom-dsl/src/main/scala/com/websudos/phantom/SelectTable.scala).
-The 22 field limitation will change in Scala 2.11 and phantom will be updated once cross version compilation is enabled.
+All partial select queries will return Tuples and are therefore limited to 22 fields for Scala 2.10 compilation.
 
 ```scala
   def getNameById(id: UUID): Future[Option[String]] = {
-    ExampleRecord.select(_.name).where(_.id eqs someId).one()
+    select(_.name).where(_.id eqs someId).one()
   }
 
   def getNameAndPropsById(id: UUID): Future[Option(String, Map[String, String])] {
-    ExampleRecord.select(_.name, _.props).where(_.id eqs someId).one()
+    select(_.name, _.props).where(_.id eqs someId).one()
   }
 ```
 
@@ -160,16 +156,18 @@ applications powered by Finagle RPC, Zipkin, Thrift, Ostrich, Aurora, Mesos, and
 <a href="#table-of-contents">back to top</a>
 
 
-Phantom offers a dual asynchronous Future API for the completion of tasks, ```scala.concurrent.Future``` and ```com.twitter.util.Future```.
-However, the concurrency primitives are all based on Google Guava executors and listening decorators. The future API is just for the convenience of users.
-The Scala Future methods are: 
+Phantom offers a dual asynchronous Future API for the completion of tasks, ```scala.concurrent.Future``` and ```com.twitter.util.Future``` via the `phantom-finagle` module, as well as support for Iteratees and reactive-streams via the relevant modules.
 
+However, the concurrency primitives are all based on Google Guava executors and listening decorators. The future API is just for the convenience of users, to satisfy known return types. Scala futures and executors only come into play when you map results, they don't however do the job of actually talking to the database.
+
+The Scala Future methods are: 
 
 ```scala
 ExampleRecord.select.one() // When you only want to select one record
 ExampleRecord.update.where(_.name eqs name).modify(_.name setTo "someOtherName").future() // When you don't care about the return type.
 ExampleRecord.select.fetchEnumerator // when you need an Enumerator
-ExampleRecord.select.fetch // When you want to fetch a Seq[Record]
+ExampleRecord.select.fetch
+ExampleRecord.select.fetchRecord // When you want to fetch a Seq[Record]
 ```
 
 <a id="scala-futures-examples">Examples with Scala Futures</a>
