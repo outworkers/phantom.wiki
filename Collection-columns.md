@@ -20,7 +20,13 @@ Examples on how to use JSON columns can be found in [JsonColumnTest.scala](https
 JSON columns require you to define a ```toJson``` and ```fromJson``` method, telling phantom how to go from a ```String``` to the type you need. 
 It makes no assumptions as to what library you are using, although we have tested with ```lift-json``` and ```play-json```.
 
-An example of a fully working Cassandra table using the whole variety of JSON columns can be found below.
+An example of a fully working Cassandra table using the whole variety of JSON columns can be found below. It's worth noting that before phantom 1.25.x, any collection column in phantom would need 3 arguments when being defined, which looked something like the below, where you needed to provide both the table type and the record type of the host table, as well as the type of the actual collection:
+
+```scala
+object listColumn extends ListColumn[TableClass, RecordClass, String](this)
+```
+
+In more recent versions of phantom, collection types consumed at DSL levels have been moved, so now they are type alises nested within Cassandra table. This means we can now the type of the host table and the record it holds without it needing to be provided explicitly.
 
 ```scala
 import com.websudos.phantom.builder.query.InsertQuery
@@ -47,7 +53,7 @@ class JsonTable extends CassandraTable[JsonTable, JsonClass] {
 
   object name extends StringColumn(this)
 
-  object json extends JsonColumn[JsonTable, JsonClass, JsonTest](this) {
+  object json extends JsonColumn[JsonTest](this) {
     override def fromJson(obj: String): JsonTest = {
       JsonParser.parse(obj).extract[JsonTest]
     }
@@ -57,7 +63,7 @@ class JsonTable extends CassandraTable[JsonTable, JsonClass] {
     }
   }
 
-  object jsonList extends JsonListColumn[JsonTable, JsonClass, JsonTest](this) {
+  object jsonList extends JsonListColumn[JsonTest](this) {
     override def fromJson(obj: String): JsonTest = {
       JsonParser.parse(obj).extract[JsonTest]
     }
@@ -67,7 +73,7 @@ class JsonTable extends CassandraTable[JsonTable, JsonClass] {
     }
   }
 
-  object jsonSet extends JsonSetColumn[JsonTable, JsonClass, JsonTest](this) {
+  object jsonSet extends JsonSetColumn[JsonTest](this) {
     override def fromJson(obj: String): JsonTest = {
       JsonParser.parse(obj).extract[JsonTest]
     }
