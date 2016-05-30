@@ -41,6 +41,7 @@ libraryDependencies ++= Seq(
   "com.websudos"  %% "phantom-thrift"                % phantomVersion,
   "com.websudos"  %% "phantom-testkit"               % phantomVersion,
   "com.websudos"  %% "phantom-udt"                   % phantomVersion,
+  "com.websudos"  %% "phantom-sbt"                   % phantomVersion,
   "com.websudos"  %% "phantom-zookeeper"             % phantomVersion
 )
 ```
