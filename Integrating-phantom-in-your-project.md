@@ -21,7 +21,7 @@ resolvers ++= Seq(
 )
 ```
 
-For most things, all you need is ```phantom-dsl``` and ```phantom-testkit```. Read through for information on other modules.
+For most things, all you need is the main ```phantom-dsl``` module. This will bring in the default module with all the query generation ability, as well as `phnatom-connectors` and database objects that help you manage your entire database layer on the fly.
 
 ```scala
 libraryDependencies ++= Seq(
