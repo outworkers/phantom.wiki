@@ -44,7 +44,7 @@ case class JsonClass(
 )
 
 
-class JsonTable extends CassandraTable[JsonTable, JsonClass] {
+class JsonTable extends CassandraTable[ConcreteJsonTable, JsonClass] {
 
   implicit val formats = DefaultFormats
 
@@ -93,8 +93,8 @@ class JsonTable extends CassandraTable[JsonTable, JsonClass] {
   }
 }
 
-object JsonTable extends JsonTable with PhantomCassandraConnector {
-  def store(sample: JsonClass): InsertQuery.Default[JsonTable, JsonClass] = {
+abstract class ConcreteJsonTable extends JsonTable with RootConnector {
+  def store(sample: JsonClass): InsertQuery.Default[ConcreteJsonTable, JsonClass] = {
     insert
       .value(_.id, sample.id)
       .value(_.name, sample.name)
@@ -104,4 +104,3 @@ object JsonTable extends JsonTable with PhantomCassandraConnector {
   }
 }
 ```
-
