@@ -11,7 +11,7 @@ All operators will be available in an update query, specifically:
 db.table.update
   .where(_.id eqs someId)
   .modify(_.someList $OPERATOR $args)
-.future()
+  .future()
 ```
 
 <a id="list-operators">List operators</a>
