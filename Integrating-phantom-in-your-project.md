@@ -25,8 +25,7 @@ For most things, all you need is ```phantom-dsl``` and ```phantom-testkit```. Re
 
 ```scala
 libraryDependencies ++= Seq(
-  "com.websudos"  %% "phantom-dsl"                   % phantomVersion,
-  "com.websudos"  %% "phantom-testkit"               % phantomVersion
+  "com.websudos"  %% "phantom-dsl"                   % phantomVersion
 )
 ```
 
@@ -34,9 +33,11 @@ The full list of available modules is:
 
 ```scala
 libraryDependencies ++= Seq(
+  "com.websudos"  %% "phantom-connectors"            % phantomVersion,
   "com.websudos"  %% "phantom-dsl"                   % phantomVersion,
   "com.websudos"  %% "phantom-example"               % phantomVersion,
   "com.websudos"  %% "phantom-scalatra"              % phantomVersion,
+  "com.websudos"  %% "phantom-finagle"               % phantomVersion,
   "com.websudos"  %% "phantom-thrift"                % phantomVersion,
   "com.websudos"  %% "phantom-testkit"               % phantomVersion,
   "com.websudos"  %% "phantom-udt"                   % phantomVersion,
