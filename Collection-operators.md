@@ -48,3 +48,4 @@ Examples in [MapOperationsTest.scala](https://github.com/websudos/phantom/blob/d
 | ----------------------------- | --------------------------------------------- |
 | ```put```                     | Adds an (key -> value) pair to the map        |
 | ```putAll```                  | Adds multiple (key -> value) pairs to the map |
+| `setTo`                       | Updates the value of a key in map, with `Database.table.update.where(_.id eqs id).modify(_.map(key) setTo value).future()`|
