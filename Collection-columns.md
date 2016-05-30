@@ -28,9 +28,7 @@ object listColumn extends ListColumn[TableClass, RecordClass, String](this)
 In more recent versions of phantom, collection types consumed at DSL levels have been moved, so now they are type alises nested within Cassandra table. This means we can now the type of the host table and the record it holds without it needing to be provided explicitly.
 
 ```scala
-import com.websudos.phantom.builder.query.InsertQuery
 import com.websudos.phantom.dsl._
-import com.websudos.phantom.testkit._
 import net.liftweb.json.{DefaultFormats, Extraction, JsonParser, compactRender}
 
 case class JsonTest(prop1: String, prop2: String)
