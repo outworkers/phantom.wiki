@@ -3,7 +3,7 @@
 <a id="batch-statements">Batch statements</a>
 =============================================
 
-phantom also brrings in support for batch statements. To use them, see [IterateeBigTest.scala](https://github.com/websudos/phantom/blob/develop/phantom-dsl/src/test/scala/com/websudos/phantom/builder/query/db/iteratee/IterateeBigReadPerformanceTest.scala)
+Phantom also brrings in support for batch statements. To use them, see [IterateeBigTest.scala](https://github.com/websudos/phantom/blob/develop/phantom-dsl/src/test/scala/com/websudos/phantom/builder/query/db/iteratee/IterateeBigReadPerformanceTest.scala). Before you read further, you should remember **batch statements are not used to improve performance**. Read [the official docs](http://docs.datastax.com/en/cql/3.1/cql/cql_reference/batch_r.html) for more details, but in short **batches guarantee atomicity and they are about 30% slower on average than parallel writes** at least, as they require more round trips. If you think you're optimising performance with batches, you might need to find alternative means.
 
 We have tested with 10,000 statements per batch, and 1000 batches processed simultaneously. Before you run the test, beware that it takes ~40 minutes.
 
@@ -11,7 +11,7 @@ Batches use lazy iterators and daisy chain them to offer thread safe behaviour. 
 
 Batches are immutable and adding a new record will result in a new Batch, just like most things Scala, so be careful to chain the calls.
 
-phantom also supports COUNTER batch updates and UNLOGGED batch updates.
+phantom also supports `COUNTER` batch updates and `UNLOGGED` batch updates.
 
 
 <a id="logged-batch-statements">LOGGED batch statements</a>
