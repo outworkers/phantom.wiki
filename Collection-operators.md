@@ -7,7 +7,12 @@
 Based on the above list of columns, phantom supports CQL 3 modify operations for CQL 3 collections: ```list, set, map```.
 All operators will be available in an update query, specifically:
 
-```ExampleRecord.update.where(_.id eqs someId).modify(_.someList $OPERATOR $args).future()```.
+```scala
+db.table.update
+  .where(_.id eqs someId)
+  .modify(_.someList $OPERATOR $args)
+.future()
+```
 
 <a id="list-operators">List operators</a>
 ==========================================
