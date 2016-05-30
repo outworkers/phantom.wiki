@@ -56,7 +56,7 @@ sealed class IndexedCollectionsTable extends CassandraTable[ConcreteIndexedColle
 }
 ```
 
-Automated initialising of an entire database
+Automated initialisation of an entire database
 =============================================
 
 Using `Database` objects and injecting them into your controllers and other parts where they need to exist is not something that we have designed just for application layering purposes. It is indeed a very powerful feature that you can perfectly encapsulate the scope where a `session` exists using a `Database` object, but another very powerful feature is the ability to auto-generate and sync the schema for entire databases with a single method.
