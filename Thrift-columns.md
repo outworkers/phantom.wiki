@@ -92,3 +92,34 @@ sealed class ThriftTable extends CassandraTable[ThriftTable,  SampleRecord] {
 
 object ThriftTable extends ThriftTable with ExampleConnector
 ```
+
+#### Using Thrift columns as primitives
+
+To use Thrift columns and structs in where clauses and so on, you will need to define an implicit `Primitive[ThriftStruct[T]]` in scope, where `T` is the real underlying type you are looking to return. To achieve this, you simply need to create a thrift serializer and use the built in API.
+
+We are going to assume you have a Thrift struct that looks like this, just like in the example we within the code and tests above:
+
+```thrift
+struct ThriftTest {
+    1: required i32 id,
+    2: required string name,
+    3: required bool test
+}
+```
+
+```scala
+
+import com.youco.models.thrift.ThriftTest
+
+object Example {
+   // The first way.
+   implicit object thriftTestPritimive extends ThriftPrimitive[ThriftTest] {
+    override val serializer = CompactThriftSerializer(ThriftTest)
+  }
+
+  // The second way, available as of phantom 1.30.x+
+  implicit val thriftPrimitive = ThriftTest.pritimive(CompactThriftSerializer(ThriftTest))
+}
+
+```
+
