@@ -118,8 +118,39 @@ object Example {
   }
 
   // The second way, available as of phantom 1.30.x+
-  implicit val thriftPrimitive = ThriftTest.pritimive(CompactThriftSerializer(ThriftTest))
+  implicit val thriftPrimitive = {
+    ThriftTest.primitive(CompactThriftSerializer(ThriftTest))
+  }}
 }
+```
 
+Having the above in scope will now allow you to use an instance of a `ThriftTest` inside a `where` clause in phantom or any place where indexing is involved.
+
+One example in our codebase available [here](https://github.com/outworkers/phantom/blob/develop/phantom-thrift/src/test/scala/com/websudos/phantom/thrift/suites/ThriftIndexTableTest.scala#L56)
+
+```scala
+ it should "allow storing a thrift class inside a table indexed by a thrift struct" in {
+    val sample = gen[Output]
+
+    val chain = for {
+      store <- ThriftIndexedTable.store(sample).future()
+      // And below you can witness the struct being used as an indexed column.
+      get <- ThriftIndexedTable.select.where(_.ref eqs sample.struct).one()
+    } yield get
+
+    chain.successful {
+      res => {
+        res.value.id shouldEqual sample.id
+        res.value.name shouldEqual sample.name
+        res.value.struct shouldEqual sample.struct
+        res.value.optThrift shouldEqual sample.optThrift
+        res.value.thriftList shouldEqual sample.thriftList
+        res.value.thriftMap shouldEqual sample.thriftMap
+        res.value.thriftSet shouldEqual sample.thriftSet
+
+        res.value shouldEqual sample
+      }
+    }
+  }
 ```
 
