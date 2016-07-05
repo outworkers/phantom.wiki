@@ -5,7 +5,7 @@
 
 Cassandra collections do not allow custom data types. Storing JSON as a string is possible, but it's still a ```text``` column as far as Cassandra is concerned. The ```type``` in the below example is always a default C* type.
 
-Examples on how to use JSON columns can be found in [JsonColumnTest.scala](https://github.com/websudos/phantom/blob/develop/phantom-dsl/src/test/scala/com/websudos/phantom/dsl/builder/db/query/specialized/JsonColumnTest.scala)
+Examples on how to use JSON columns can be found in [JsonColumnTest.scala](https://github.com/outworkers/phantom/blob/ac5cf683422fbcae29dcf11b835989ee914b84a3/phantom-dsl/src/test/scala/com/websudos/phantom/builder/query/db/specialized/JsonColumnTest.scala)
 
 | phantom columns                     | Cassandra columns       |
 | ---------------                     | -----------------       |
