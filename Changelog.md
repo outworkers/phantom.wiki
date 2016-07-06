@@ -42,6 +42,8 @@
     <li><a href="#version-1.25.1">1.25.1 - 29.03.2016</a></li>
     <li><a href="#version-1.25.2">1.25.2 - 04.04.2016</a></li>
     <li><a href="#version-1.26.0">1.26.0 - 09.05.2016</a></li>
+    <li><a href="#version-1.26.6">1.26.6 - 10.06.2016</a></li>
+    <li><a href="#version-1.27.0">1.27.0 - 05.07.2016</a></li>
 </ul>
 
 
@@ -437,3 +439,18 @@ class MyTable extends CassandraTable[MyTable, MyRecord] {
 - Fixed badge link for Maven Central publishing, link is pointing to parent `phantom_2.10` project which is now no longer published.
 
 - Bumped Scala versions to `2.10.6` and `2.11.8` respectively.
+
+<a id="version-1.27.0">1.27.0</a>
+================================
+
+- Removed support for `phantom-zookeeper`, module is no longer in use and support for `finagle-zookeeper` is no longer available for more recent versions of Finagle.
+- Bumped `"com.outworkers" %% "util"` to `0.18.2`.
+- Bumped `javaxServlet` to `3.0.1`.
+- Bumped Lift JSON version in tests to `3.0-RC3`.
+- Added ability to specify an `errorHandler` for the `SessionProvider`, allowing users to deal with failures of connecting to Cassandra.
+- Changed all references of `com.websudos.util` to `com.outworkers.util`.
+- Added the `ttl` function to allow selecting the TTL of a column.
+- Fixed serialization problem when chaining multiple using part clauses.
+- Added helper methods to the `DatabaseImpl` class, to allow automatically initialising the tables without broadcasting the need for an `implicit session`. `create`, `createAsync`, `drop`, `dropAsync`, `truncate` and `truncateAsync`.
+- Altered task to start `EmbeddedCassandra`.
+- Added ability to set passphrase for Maven Central publishing inside the Travis CI eco-system via encrypted Travis variables.
