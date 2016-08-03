@@ -32,13 +32,10 @@ libraryDependencies ++= Seq(
   "com.websudos"  %% "phantom-connectors"            % phantomVersion,
   "com.websudos"  %% "phantom-dsl"                   % phantomVersion,
   "com.websudos"  %% "phantom-example"               % phantomVersion,
-  "com.websudos"  %% "phantom-scalatra"              % phantomVersion,
   "com.websudos"  %% "phantom-finagle"               % phantomVersion,
   "com.websudos"  %% "phantom-thrift"                % phantomVersion,
-  "com.websudos"  %% "phantom-testkit"               % phantomVersion,
   "com.websudos"  %% "phantom-udt"                   % phantomVersion,
   "com.websudos"  %% "phantom-sbt"                   % phantomVersion,
-  "com.websudos"  %% "phantom-zookeeper"             % phantomVersion
 )
 ```
 If you include ```phantom-zookeeper```, make sure to add the following resolvers:
@@ -46,6 +43,26 @@ If you include ```phantom-zookeeper```, make sure to add the following resolvers
 ```scala
 resolvers += "twitter-repo" at "http://maven.twttr.com"
 ```
+
+#### Using phantom-sbt to test requires custom resolvers
+
+In your `plugins.sbt`, you will also need this if you plan to use `phantom-sbt`:
+
+```scala
+
+def outworkersPattern = {
+  val pList = List("[organisation]/[module](_[scalaVersion])(_[sbtVersion])/[revision]/[artifact]-[revision](-[classifier]).[ext]")
+  Patterns(pList, pList, true)
+}
+
+resolvers ++= Seq(
+  Resolver.url("Maven Ivy Outworkers", url(Resolver.DefaultMavenRepositoryRoot))(outworkersPattern)
+)
+
+addSbtPlugin("com.websudos" %% "phantom-sbt" % "1.27.0")
+
+```
+
 
 #### Using phantom with the Spray framework
 
