@@ -17,13 +17,17 @@ resolvers ++= Seq(
 )
 ```
 
-For most things, all you need is the main ```phantom-dsl``` module. This will bring in the default module with all the query generation ability, as well as `phnatom-connectors` and database objects that help you manage your entire database layer on the fly.
+#### For must things, all you need is a dependency on the phantom-dsl module.
+
+For most things, all you need is the main ```phantom-dsl``` module. This will bring in the default module with all the query generation ability, as well as `phantom-connectors` and database objects that help you manage your entire database layer on the fly. All other modules implement enhanced integration with other tools, but you don't need them to get started.
 
 ```scala
 libraryDependencies ++= Seq(
   "com.websudos"  %% "phantom-dsl"                   % phantomVersion
 )
 ```
+
+#### The full list of available modules
 
 The full list of available modules is:
 
