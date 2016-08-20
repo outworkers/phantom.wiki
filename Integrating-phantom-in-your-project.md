@@ -37,8 +37,10 @@ libraryDependencies ++= Seq(
   "com.websudos"  %% "phantom-dsl"                   % phantomVersion,
   "com.websudos"  %% "phantom-example"               % phantomVersion,
   "com.websudos"  %% "phantom-finagle"               % phantomVersion,
+  "com.websudos"  %% "phantom-jdk8"                  % phantomVersion,
   "com.websudos"  %% "phantom-thrift"                % phantomVersion,
-  "com.websudos"  %% "phantom-sbt"                   % phantomVersion,
+  "com.websudos"  %% "phantom-reactivestreams"       % phantomVersion,
+  "com.websudos"  %% "phantom-sbt"                   % phantomVersion
 )
 ```
 If you include ```phantom-finagle```, make sure to add the following resolvers:
