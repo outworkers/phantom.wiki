@@ -41,7 +41,7 @@ libraryDependencies ++= Seq(
   "com.websudos"  %% "phantom-sbt"                   % phantomVersion,
 )
 ```
-If you include ```phantom-zookeeper```, make sure to add the following resolvers:
+If you include ```phantom-finagle```, make sure to add the following resolvers:
 
 ```scala
 resolvers += "twitter-repo" at "http://maven.twttr.com"
