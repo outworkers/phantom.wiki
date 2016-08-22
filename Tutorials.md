@@ -18,6 +18,6 @@ Cassandra is highly scalable and it's by far the most powerful database technolo
 - Phantom has its own proprietary immutable `QueryBuilder` written in Scala, to offer an idiomatic query DSL.
 - If you're completely new to Cassandra, a much better place to start is the [Datastax Introduction to Cassandra](http://www.datastax.com/documentation/getting_started/doc/getting_started/gettingStartedIntro_r.html).
 - An even better introduction is available on [our blog]
-(http://blog.websudos.com/category/nosql/cassandra/), where we have a full series of introductory posts to Cassandra with phantom.
+(http://outworkers.com/blog/tag/cassandra/), where we have a full series of introductory posts to Cassandra with phantom.
 
 We are very happy to help implement missing features in phantom, answer questions about phantom, and occasionally help you out with Cassandra questions! Please use GitHub for any issues or bug reports.
