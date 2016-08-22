@@ -83,3 +83,14 @@ class TestDatabase(override val connector: KeySpaceDef) extends DatabaseImpl(con
   // ..
 }
 ```
+
+Specifying custom table creation options during auto-generation
+==================================================================
+
+In some instances you may want to override the default query used to create a table, and that could be for the purpose of specifying more advanced options at query creation time.
+
+The default query used by phantom during auto-generation is: `database.myTable.create.ifNotExists()`
+
+Which will produce the following CQL equivalent: `CREATE TABLE IF NOT EXISTS mytable`, with no options specified.
+
+
