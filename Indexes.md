@@ -57,11 +57,60 @@ Might seem overly mysterious to start with, but the logic is simple. There is no
 This is the default partitioning key of the table, telling Cassandra how to divide data into partitions and store them accordingly.
 You must define at least one partition key for a table. Phantom will gently remind you of this with a fatal error.
 
-If you use a single partition key, the ```PartitionKey``` will always be the first ```PrimaryKey``` in the schema.
+If you use a single partition key, the ```PartitionKey``` will always be the first ```PrimaryKey``` in the schema. Phantom distinguishes between the two types of keys using separate traits for `PartitionKey` and `PrimaryKey`, as well as a separate `ClusteringKey` when you want to define ordering.
 
-It looks like this in CQL: ```PRIMARY_KEY(your_partition_key, primary_key_1, primary_key_2)```.
+Let's take for example the following CQL table, describing culinary recipes:
 
-Using more than one ```PartitionKey[T]``` in your schema definition will output a Composite Key in Cassandra.
+```
+CREATE TABLE IF NOT EXISTS somekeyspace.recipes(
+  url text,
+  description text,
+  ingredients list<text>,
+  servings int,
+  lastcheckedat timestamp,
+  props map<text, text>,
+  uid uuid,
+  PRIMARY KEY (url)
+);
+```
+
+To model it in phantom, we basically need a single partition key defined on the schema, and the entire CQL `PRIMARY KEY` of the table will be composed from a single column. So in this example we chose to index by the `url` field, just like in the CQL above.
+
+```scala
+class Recipes extends CassandraTable[ConcreteRecipes, Recipe] {
+
+  // notice we explicitly mix in PartitionKey here.
+  object url extends StringColumn(this) with PartitionKey[String]
+
+  object description extends OptionalStringColumn(this)
+
+  object ingredients extends ListColumn[String](this)
+
+  object servings extends OptionalIntColumn(this)
+
+  object lastcheckedat extends DateTimeColumn(this)
+
+  object props extends MapColumn[String, String](this)
+
+  object uid extends UUIDColumn(this)
+
+
+  override def fromRow(r: Row): Recipe = {
+    Recipe(
+      url(r),
+      description(r),
+      ingredients(r),
+      servings(r),
+      lastcheckedat(r),
+      props(r),
+      uid(r)
+    )
+  }
+}
+```
+
+
+Using more than one `PartitionKey[T]` in your schema definition will output a Composite Key in Cassandra.
 ```PRIMARY_KEY((your_partition_key_1, your_partition_key2), primary_key_1, primary_key_2)```.
 
 
