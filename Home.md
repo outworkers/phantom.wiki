@@ -67,6 +67,8 @@ adopters, please get in touch. We are very happy and eager to listen.
 - [ ] Deeper integration of CQL features, such as advanced `USING` clauses.(2.0.0)
 
 - [ ] A `KeySpaceBuilder` that allows type safe specification of keyspace creation properties.(1.30.x)
+
 - [ ] Bringing test coverage to 100%(2.0.0)
+
 - [ ] Ability to specify application wide configuration, such as case sensitive column names.
 
