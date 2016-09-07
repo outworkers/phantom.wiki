@@ -45,6 +45,8 @@ We are huge advocates of open source and we will open source every project we ca
 Roadmap
 ========
 
+### Phantom OSS
+
 While dates are not fixed, we will use this list to tell you about our plans for the future. If you have great ideas about what could benefit all phantom 
 adopters, please get in touch. We are very happy and eager to listen.
 
@@ -62,5 +64,9 @@ adopters, please get in touch. We are very happy and eager to listen.
 
 - [x] Support for case sensitive Cassandra tables and keyspace names. (1.27.0)
 
-- Deeper integration of CQL features, such as advanced `USING` clauses.(2.0.0)
+- [ ] Deeper integration of CQL features, such as advanced `USING` clauses.(2.0.0)
+
+- [ ] A `KeySpaceBuilder` that allows type safe specification of keyspace creation properties.(1.30.x)
+- [ ] Bringing test coverage to 100%(2.0.0)
+- [ ] Ability to specify application wide configuration, such as case sensitive column names.
 
