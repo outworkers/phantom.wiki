@@ -64,7 +64,9 @@ adopters, please get in touch. We are very happy and eager to listen.
 
 - [x] Support for case sensitive Cassandra tables and keyspace names. (1.27.0)
 
-- [ ] Deeper integration of CQL features, such as advanced `USING` clauses.(2.0.0)
+- [ ] Deeper integration of CQL features, such as advanced `USING` clauses, `GROUP BY` and `PER PARTITION LIMIT`.(2.0.0)
+
+- [ ] SASI Index support.
 
 - [ ] A `KeySpaceBuilder` that allows type safe specification of keyspace creation properties.(1.30.x)
 
