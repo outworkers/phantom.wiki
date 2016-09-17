@@ -6,22 +6,22 @@
 phantom uses a specific set of traits to enforce more advanced Cassandra limitations and schema rules at compile time.
 Instead of waiting for Cassandra to tell you you've done bad things, phantom won't let you compile them, saving you a lot of time.
 
-The error messages you get when your model is off with respect to Cassandra rules is not particularly helpful and we are working on a better builder to allow
- for better error messages. Until then, if you see things like:
+The error messages you would get at runtime are now available at compile time, with full domain awareness. That means phantom "knows" what the rules are in Cassandra, so it will automatically prevent you from doing a lot of "bad" things at compile time, one example being using a non index column in a where clause:
 
 ```scala
 
 import com.websudos.phantom.dsl._
 
-case class Student(id: UUID, name: String)
+case class Student(
+  id: UUID,
+  name: String
+)
 
 class Students extends CassandraTable[Students, Student] {
   object id extends UUIDColumn(this) with PartitionKey[UUID]
   object name extends StringColumn(this)
 
-  def fromRow(row: Row): Student = {
-    Student(id(row), name(row))
-  }
+  def fromRow(row: Row): Student = Student(id(row), name(row))
 }
 
 object Students extends Students with Connector {
@@ -34,20 +34,22 @@ object Students extends Students with Connector {
    * invalid CQL. Phantom prevents you from running most invalid queries by simply giving you a compile time error instead.
    */
   def getByName(name: String): Future[Option[Student]] = {
+    // BOOM, this is a problem. "name" is not a primary key and therefore this query is invalid.
     select.where(_.name eqs name).one()
   }
 }
 ```
 
-The compilation error message for the above looks something like this:
+The compilation error message for the above looks something like this, and what it's telling us is that the `eqs` operator for equality is not available on the `name` column, and that's because there is no index defined on the `name` column in the schema DSL.
 
 ```scala
  value eqs is not a member of object x$9.name
 ```
 
-Might seem overly mysterious to start with, but the logic is simple. There is no implicit conversion in scope to convert your non-indexed column to a ```QueryColumn```. If you don't have an index, you can't query.
+The way it works might seem overly mysterious to start with, but the logic is simple. There is no implicit conversion in scope to convert your non-indexed column to a ```QueryColumn```. If you don't have an index, you can't query.
 
 ```scala
+  // now we are using `id` in the where clause, which is a valid index so this will compile
   Students.update.where(_.id eqs someId).onlyIf(_.name is "test")
 ```
 
@@ -111,36 +113,54 @@ class Recipes extends CassandraTable[ConcreteRecipes, Recipe] {
 
 
 Using more than one `PartitionKey[T]` in your schema definition will output a Composite Key in Cassandra.
-```PRIMARY_KEY((your_partition_key_1, your_partition_key2), primary_key_1, primary_key_2)```.
 
+The CQL correspondent of the above schema looks like this:
+
+```PRIMARY_KEY(
+  // First the PartitionKeys
+  (your_partition_key_1, your_partition_key2),
+
+  // and then the primary keys or the clustering columns
+  primary_key_1, primary_key_2)
+``` 
 
 <a id="primary-key">PrimaryKey</a>
 ==============================================
 
-As it's name says, using this will mark a column as ```PrimaryKey```. Using multiple values will result in a Compound Value.
-The first ```PrimaryKey``` is used to partition data. phantom will force you to always define a ```PartitionKey``` so you don't forget
-about how your data is partitioned. We also use this DSL restriction because we hope to do more clever things with it in the future.
+As its name says, using this will mark a column as ```PrimaryKey```. Using multiple values will result in a Compound Value. The first ```PrimaryKey``` is used to partition data. phantom will force you to always define a ```PartitionKey``` so you don't forget about how your data is partitioned.
+
+In essence, a compound key means your table has **exactly one partition key and at least one primary key**. This mix is called compound 
 
 A compound key in C* looks like this:
-```PRIMARY_KEY(primary_key, primary_key_1, primary_key_2)```.
+```PRIMARY_KEY(
+     partition_key,
+     primary_key_1,
+     primary_key_2
+)```.
 
 Before you add too many of these, remember they all have to go into a ```where``` clause.
-You can only query with a full primary key, even if it's compound. phantom can't yet give you a compile time error for this, but Cassandra will give you a runtime one.
+You can only query with either the full partition key or the full primary key, even if its compound. phantom can't yet give you a compile time error for this, but Cassandra will give you a runtime one.
 
-<a id="secondary-index">SecondaryIndex</a>
+Because of how Cassandra works, you will only be able to have the following `where` clauses based on the above table:
+
+```sql
+
+SELECT WHERE partition_key = "some value"
+SELECT WHERE partition_key = "some value" AND primary_key_1 = "some_other_1" AND primary_key_2 = "some_other_2"
+```
+
+If you want any other kinds of where clause matches, you will need to basically use alternative modelling approaches to obtain them. Obviously you can mix any kind of valid `where` operators above, so you don't have to use `eqs`.
+
+<a id="secondary-index">Secondary indexex</a>
 ==============================================
 
-This is a SecondaryIndex in Cassandra. It can help you enable querying really fast, but it's not exactly high performance.
-It's generally best to avoid it, we implemented it to show off what good guys we are.
+This is a secondary index in Cassandra. It can help you enable querying really fast, but it's not exactly high performance. It's generally best to avoid it, we implemented for the sake of being feature complete.
 
 When you mix in ```Index[T]``` on a column, phantom will let you use it in a ```where``` clause.
-However, don't forget to ```allowFiltering``` for such queries, otherwise C* will give you an error.
 
+When you want to use a column in a ```where``` clause, you need an index on it. Cassandra data modelling is a more convoluted topic, but phantom offers ```com.websudos.phantom.keys.Index``` to enable querying.
 
-When you want to use a column in a ```where``` clause, you need an index on it. Cassandra data modeling is out of the scope of this writing, 
-but phantom offers ```com.websudos.phantom.keys.Index``` to enable querying.
-
-The CQL 3 schema for secondary indexes can also be auto-generated with ```ExampleRecord4.create()```.
+The CQL 3 schema for secondary indexes can also be auto-generated with ```ExampleRecord4.create()``` and is directly taken care of by table auto-generation. Phantom is capable of analysing your schema DSL and creating indexes at the correct time in the application, namely only after the tables have been created, otherwise the index creation will fail since it will refer to a non-existing table.
 
 ```SELECT``` is the only query you can perform with an ```Index``` column. This is a Cassandra limitation. The relevant tests are found [here](https://github.com/websudos/phantom/blob/develop/phantom-dsl/src/test/scala/com/websudos/phantom/builder/query/db/specialized/SecondaryIndexTest.scala).
 
@@ -169,7 +189,8 @@ sealed class ExampleRecord4 extends CassandraTable[ExampleRecord4, ExampleModel]
 
 This can be used with either ```java.util.Date``` or ```org.joda.time.DateTime```. It tells Cassandra to store records in a certain order based on this field.
 
-An example might be: ```object timestamp extends DateTimeColumn(this) with ClusteringOrder[DateTime] with Ascending```
+An example might be: ```object timestamp extends DateTimeColumn(this) with ClusteringOrder[DateTime] with Ascending```.
+
 To fully define a clustering column, you MUST also mixin either ```Ascending``` or ```Descending``` to indicate the sorting order.
 
 <a id="compound-keys">Compound keys</a>
@@ -178,7 +199,7 @@ To fully define a clustering column, you MUST also mixin either ```Ascending``` 
 
 Phantom also supports using Compound keys out of the box. The schema can once again by auto-generated.
 
-A table can have only one ```PartitionKey``` but several ```PrimaryKey``` definitions. Phantom will use these keys to build a compound value. Example scenario, with the compound key: ```(id, timestamp, name)```
+A table can have multiple ```PartitionKey``` keys and several ```PrimaryKey``` definitions. Phantom will use these keys to build a compound value. Example scenario, with the compound key: ```(id, timestamp, name)```
 
 ```scala
 
