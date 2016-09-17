@@ -2,6 +2,26 @@ phantom uses a specific set of traits to enforce more advanced Cassandra limitat
 
 The error messages you would get at runtime are now available at compile time, with full domain awareness. That means phantom "knows" what the rules are in Cassandra, so it will automatically prevent you from doing a lot of "bad" things at compile time, one example being using a non index column in a where clause:
 
+### Modelling indexes and queries
+
+This is the full list of available options you have with respect to Cassandra features, and this is a guide that shows you have to create every single one of those in phantom.
+
+- Partition keys
+- Compound keys
+- Composite keys
+- Secondary indexes
+- Indexed collections
+- SASI indexes
+- Materialised views
+- How phantom prevents errors at compile time
+- Tips and tricks
+
+
+### Partition keys.
+
+
+### How phantom pevents errors at compile time
+
 ```scala
 
 import com.websudos.phantom.dsl._
