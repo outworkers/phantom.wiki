@@ -5,47 +5,47 @@
 ===========================================
 
 <ul>
-    <li><a href="#version-0.6.0">0.6.0 - 11.05.2014</a></li>
-    <li><a href="#version-0.7.0">0.7.0 - 22.05.2014</a></li>
-    <li><a href="#version-0.8.0">0.8.0 - 04.06.2014</a></li>
-    <li><a href="#version-0.9.0">0.9.0 - 24.06.2014</a></li>
-    <li><a href="#version-1.0.0">1.0.0 - 04.08.2014</a></li>
-    <li><a href="#version-1.1.0">1.1.0 - 20.08.2014</a></li>
-    <li><a href="#version-1.2.0">1.2.0 - 27.08.2014</a></li>
-    <li><a href="#version-1.3.0">1.3.0 - 05.09.2014</a></li>
-    <li><a href="#version-1.4.0">1.4.0 - 07.11.2014</a></li>
-    <li><a href="#version-1.5.0">1.5.0 - 05.01.2015</a></li>
-    <li><a href="#version-1.8.0">1.8.0 - 05.03.2015</a></li>
-    <li><a href="#version-1.8.12">1.8.12 - 21.05.2015</a></li>
-    <li><a href="#version-1.9.10">1.9.10 - 04.07.2015</a></li>
-    <li><a href="#version-1.10.1">1.10.1 - 18.07.2015</a></li>
-    <li><a href="#version-1.11.0">1.11.0 - 16.08.2015</a></li>
-    <li><a href="#version-1.12.0">1.12.0 - 03.09.2015</a></li>
-    <li><a href="#version-1.13.0">1.13.0 - 02.11.2015</a></li>
-    <li><a href="#version-1.15.0">1.15.0 - 10.11.2015</a></li>
-    <li><a href="#version-1.16.0">1.16.0 - 19.11.2015</a></li>
-    <li><a href="#version-1.17.5">1.17.5 - 8.12.2015</a></li>
-    <li><a href="#version-1.17.7">1.17.7 - 10.12.2015</a></li>
-    <li><a href="#version-1.18.0">1.18.0 - 14.12.2015</a></li>
-    <li><a href="#version-1.18.1">1.18.1 - 17.12.2015</a></li>
-    <li><a href="#version-1.19.0">1.19.1 - 04.01.2016</a></li>
-    <li><a href="#version-1.20.0">1.20.0 - 08.01.2016</a></li>
-    <li><a href="#version-1.21.0">1.21.0 - 18.01.2016</a></li>
-    <li><a href="#version-1.21.1">1.21.1 - 19.01.2016</a></li>
-    <li><a href="#version-1.21.2">1.21.2 - 20.01.2016</a></li>
-    <li><a href="#version-1.21.3">1.21.3 - 28.01.2016</a></li>
-    <li><a href="#version-1.21.4">1.21.4 - 06.02.2016</a></li>
-    <li><a href="#version-1.21.5">1.21.5 - 11.02.2016</a></li>
-    <li><a href="#version-1.22.0">1.22.0 - 14.02.2016</a></li>
-    <li><a href="#version-1.22.1">1.22.1 - 24.02.2016</a></li>
-    <li><a href="#version-1.25.0">1.25.0 - 29.03.2016</a></li>
-    <li><a href="#version-1.25.1">1.25.1 - 29.03.2016</a></li>
-    <li><a href="#version-1.25.2">1.25.2 - 04.04.2016</a></li>
-    <li><a href="#version-1.26.0">1.26.0 - 09.05.2016</a></li>
-    <li><a href="#version-1.26.6">1.26.6 - 10.06.2016</a></li>
     <li><a href="#version-1.27.0">1.27.0 - 05.07.2016</a></li>
-</ul>
+    <li><a href="#version-1.26.6">1.26.6 - 10.06.2016</a></li>
+    <li><a href="#version-1.26.0">1.26.0 - 09.05.2016</a></li>
+    <li><a href="#version-1.25.2">1.25.2 - 04.04.2016</a></li>
+    <li><a href="#version-1.25.1">1.25.1 - 29.03.2016</a></li>
+    <li><a href="#version-1.25.0">1.25.0 - 29.03.2016</a></li>
+    <li><a href="#version-1.22.1">1.22.1 - 24.02.2016</a></li>
+    <li><a href="#version-1.22.0">1.22.0 - 14.02.2016</a></li>
+    <li><a href="#version-1.21.5">1.21.5 - 11.02.2016</a></li>
+    <li><a href="#version-1.21.4">1.21.4 - 06.02.2016</a></li>
+    <li><a href="#version-1.21.3">1.21.3 - 28.01.2016</a></li>
+    <li><a href="#version-1.21.2">1.21.2 - 20.01.2016</a></li>
+    <li><a href="#version-1.21.1">1.21.1 - 19.01.2016</a></li>
+    <li><a href="#version-1.21.0">1.21.0 - 18.01.2016</a></li>
+    <li><a href="#version-1.20.0">1.20.0 - 08.01.2016</a></li>
+    <li><a href="#version-1.19.0">1.19.1 - 04.01.2016</a></li>
+    <li><a href="#version-1.18.1">1.18.1 - 17.12.2015</a></li>
+    <li><a href="#version-1.18.0">1.18.0 - 14.12.2015</a></li>
+    <li><a href="#version-1.17.7">1.17.7 - 10.12.2015</a></li>
+    <li><a href="#version-1.17.5">1.17.5 - 8.12.2015</a></li>
+    <li><a href="#version-1.16.0">1.16.0 - 19.11.2015</a></li>
+    <li><a href="#version-1.15.0">1.15.0 - 10.11.2015</a></li>
+    <li><a href="#version-1.13.0">1.13.0 - 02.11.2015</a></li>
+    <li><a href="#version-1.12.0">1.12.0 - 03.09.2015</a></li>
+    <li><a href="#version-1.11.0">1.11.0 - 16.08.2015</a></li>
+    <li><a href="#version-1.10.1">1.10.1 - 18.07.2015</a></li>
+    <li><a href="#version-1.9.10">1.9.10 - 04.07.2015</a></li>
+    <li><a href="#version-1.8.12">1.8.12 - 21.05.2015</a></li>
+    <li><a href="#version-1.8.0">1.8.0 - 05.03.2015</a></li>
+    <li><a href="#version-1.5.0">1.5.0 - 05.01.2015</a></li>
+    <li><a href="#version-1.4.0">1.4.0 - 07.11.2014</a></li>
+    <li><a href="#version-1.3.0">1.3.0 - 05.09.2014</a></li>
+    <li><a href="#version-1.2.0">1.2.0 - 27.08.2014</a></li>
+    <li><a href="#version-1.1.0">1.1.0 - 20.08.2014</a></li>
+    <li><a href="#version-1.0.0">1.0.0 - 04.08.2014</a></li>
+    <li><a href="#version-0.9.0">0.9.0 - 24.06.2014</a></li>
+    <li><a href="#version-0.8.0">0.8.0 - 04.06.2014</a></li>
+    <li><a href="#version-0.7.0">0.7.0 - 22.05.2014</a></li>
+    <li><a href="#version-0.6.0">0.6.0 - 11.05.2014</a></li>
 
+</ul>
 
 <a id="version-0.6.0">0.6.0</a>
 ===============================
