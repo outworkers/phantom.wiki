@@ -5,6 +5,7 @@
 ===========================================
 
 <ul>
+    <li><a href="#version-1.28.15">1.28.15 - 23.09.2016</a></li>
     <li><a href="#version-1.27.0">1.27.0 - 05.07.2016</a></li>
     <li><a href="#version-1.26.6">1.26.6 - 10.06.2016</a></li>
     <li><a href="#version-1.26.0">1.26.0 - 09.05.2016</a></li>
@@ -46,6 +47,69 @@
     <li><a href="#version-0.6.0">0.6.0 - 11.05.2014</a></li>
 
 </ul>
+
+
+<a id="version-1.27.0">1.27.0</a>
+================================
+
+- Removed support for `phantom-zookeeper`, module is no longer in use and support for `finagle-zookeeper` is no longer available for more recent versions of Finagle.
+- Bumped `"com.outworkers" %% "util"` to `0.18.2`.
+- Bumped `javaxServlet` to `3.0.1`.
+- Bumped Lift JSON version in tests to `3.0-RC3`.
+- Added ability to specify an `errorHandler` for the `SessionProvider`, allowing users to deal with failures of connecting to Cassandra.
+- Changed all references of `com.websudos.util` to `com.outworkers.util`.
+- Added the `ttl` function to allow selecting the TTL of a column.
+- Fixed serialization problem when chaining multiple using part clauses.
+- Added helper methods to the `DatabaseImpl` class, to allow automatically initialising the tables without broadcasting the need for an `implicit session`. `create`, `createAsync`, `drop`, `dropAsync`, `truncate` and `truncateAsync`.
+- Altered task to start `EmbeddedCassandra`.
+- Added ability to set passphrase for Maven Central publishing inside the Travis CI eco-system via encrypted Travis variables.
+
+<a id="version-1.26.1">1.26.1</a>
+================================
+
+- Added a new `Primitive.apply` method that produces necessary implicits for using enumeration columns as partition columns. Use `implicit val enumPrimtive = Primitive(SomeEnum)` to produce the necessary implicits for using an enumeration value inside a `select.where(_.enumCol eqs enumValue)`.
+
+- Moved the entire changelog to the Github Wiki, removed it from the repository.
+
+- Fixed badge link for Maven Central publishing, link is pointing to parent `phantom_2.10` project which is now no longer published.
+
+- Bumped Scala versions to `2.10.6` and `2.11.8` respectively.
+
+<a id="version-1.26.0">1.26.0</a>
+================================
+
+Breaking changes
+
+- Removed all Twitter libs and dependencies from the main DSL. References to `com.twitter.util` will no longer compile, and we have moved all the features of the old version to a new module called `phantom-finagle`. Support for Spools has also been move
+
+- Removed all Play dependencies from the main DSL project, moved all the implementation specific `fetchEnumerator` to the `phantom-reactive-streams` module. To use features such as `fetchEnumerator`, you will now need to use `import com.websudos.phantom.reactivestreams._`
+
+- Columns such as `SetColumn`, `MapColumn` or even `JsonColumn` no longer require providing the `Owner` and `Record` type parameters when defining the columns.
+
+Instead of:
+
+```scala
+
+import com.websudos.phantom.dsl._
+
+case class MyRecord(id: UUID, props: Map[String, String])
+
+class MyTable extends CassandraTable[MyTable, MyRecord] {
+  object id extends UUIDColumn(this) with PartitionKey[UUID]
+  object props extends MapColumn[MyTable, MyRecord, String, String](this)
+}
+
+// you can now simply type
+
+import com.websudos.phantom.dsl._
+
+case class MyRecord(id: UUID, props: Map[String, String])
+
+class MyTable extends CassandraTable[MyTable, MyRecord] {
+  object id extends UUIDColumn(this) with PartitionKey[UUID]
+  object props extends MapColumn[String, String](this)
+}
+```
 
 <a id="version-0.6.0">0.6.0</a>
 ===============================
@@ -392,64 +456,5 @@ arguments is the only element that dictates serialization.
 - Fixed changelog.
 - Fixed casing of word `KEYS` to `keys` to fit CQL variant.
 
-<a id="version-1.26.0">1.26.0</a>
-================================
 
-Breaking changes
 
-- Removed all Twitter libs and dependencies from the main DSL. References to `com.twitter.util` will no longer compile, and we have moved all the features of the old version to a new module called `phantom-finagle`. Support for Spools has also been move
-
-- Removed all Play dependencies from the main DSL project, moved all the implementation specific `fetchEnumerator` to the `phantom-reactive-streams` module. To use features such as `fetchEnumerator`, you will now need to use `import com.websudos.phantom.reactivestreams._`
-
-- Columns such as `SetColumn`, `MapColumn` or even `JsonColumn` no longer require providing the `Owner` and `Record` type parameters when defining the columns.
-
-Instead of:
-
-```scala
-
-import com.websudos.phantom.dsl._
-
-case class MyRecord(id: UUID, props: Map[String, String])
-
-class MyTable extends CassandraTable[MyTable, MyRecord] {
-  object id extends UUIDColumn(this) with PartitionKey[UUID]
-  object props extends MapColumn[MyTable, MyRecord, String, String](this)
-}
-
-// you can now simply type
-
-import com.websudos.phantom.dsl._
-
-case class MyRecord(id: UUID, props: Map[String, String])
-
-class MyTable extends CassandraTable[MyTable, MyRecord] {
-  object id extends UUIDColumn(this) with PartitionKey[UUID]
-  object props extends MapColumn[String, String](this)
-}
-```
-
-<a id="version-1.26.1">1.26.1</a>
-================================
-
-- Added a new `Primitive.apply` method that produces necessary implicits for using enumeration columns as partition columns. Use `implicit val enumPrimtive = Primitive(SomeEnum)` to produce the necessary implicits for using an enumeration value inside a `select.where(_.enumCol eqs enumValue)`.
-
-- Moved the entire changelog to the Github Wiki, removed it from the repository.
-
-- Fixed badge link for Maven Central publishing, link is pointing to parent `phantom_2.10` project which is now no longer published.
-
-- Bumped Scala versions to `2.10.6` and `2.11.8` respectively.
-
-<a id="version-1.27.0">1.27.0</a>
-================================
-
-- Removed support for `phantom-zookeeper`, module is no longer in use and support for `finagle-zookeeper` is no longer available for more recent versions of Finagle.
-- Bumped `"com.outworkers" %% "util"` to `0.18.2`.
-- Bumped `javaxServlet` to `3.0.1`.
-- Bumped Lift JSON version in tests to `3.0-RC3`.
-- Added ability to specify an `errorHandler` for the `SessionProvider`, allowing users to deal with failures of connecting to Cassandra.
-- Changed all references of `com.websudos.util` to `com.outworkers.util`.
-- Added the `ttl` function to allow selecting the TTL of a column.
-- Fixed serialization problem when chaining multiple using part clauses.
-- Added helper methods to the `DatabaseImpl` class, to allow automatically initialising the tables without broadcasting the need for an `implicit session`. `create`, `createAsync`, `drop`, `dropAsync`, `truncate` and `truncateAsync`.
-- Altered task to start `EmbeddedCassandra`.
-- Added ability to set passphrase for Maven Central publishing inside the Travis CI eco-system via encrypted Travis variables.
