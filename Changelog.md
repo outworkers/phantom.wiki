@@ -48,6 +48,14 @@
 
 </ul>
 
+<a id="version-1.28.x">1.28.x series</a>
+==================================
+
+- Added the ability to control the automated initialisation of keyspaces and turn it on or off.
+- Added the ability to provide a custom query for keyspace initialisation.
+- Added a new keyspace builder via `Querybuilder.keyspace` that allows building keyspace creation queries.
+- Removed default cluster builder settings that auto-disabled JMX metrics and monitoring.
+
 
 <a id="version-1.27.0">1.27.0</a>
 ================================
