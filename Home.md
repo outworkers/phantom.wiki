@@ -9,39 +9,6 @@ To stay up-to-date with our latest releases and news, follow us on Twitter: [@ou
 If you use phantom, please consider adding your company to our list of adopters. Phantom is and will always be completely free and open source, 
 but the more adopters our projects have, the more people from our company will actively work to make them better.
 
-Adopters
-========
-
-This is a list of companies that have embraced phantom as part of their technology stack and using it in production environments. Phantom is the official Scala driver for Apache Cassandra and Datastax Enterprise, developed by Websudos, Datastax Inc partners. Phantom is nowadays the worldwide standard choice for integrating Cassandra in a Scala codebase.
-
-- [CreditSuisse](https://www.credit-suisse.com/global/en/)
-- [Pellucid Analytics](http://www.pellucid.com/)
-- [Sphonic](http://www.sphonic.com/)
-- [outworkers](https://www.websudos.com/)
-- [Equens](http://www.equens.com/)
-- [VictorOps](http://www.victorops.com/)
-- [Socrata](http://www.socrata.com)
-- [Wincor Nixdorf](http://www.wincor-nixdorf.com/)
-- [Betfair](https://www.betfair.com)
-- [Zendesk](https://www.zendesk.com)
-- [Cake Solutions](http://www.cakesolutions.net)
-
-
-Commercial support
-===================
-<a href="#table-of-contents">back to top</a>
-
-We, the people behind phantom, run a software development house specialising in Scala and NoSQL. If you are after enterprise grade
-training or support for using phantom, [Outworkers](http://outworkers.com) is here to help!
-
-We offer a comprehensive range of elite Scala development services, including but not limited to:
-
-- Software development
-- Remote contractors for hire
-- Advanced Scala and Cassandra training
-
-We are huge advocates of open source and we will open source every project we can! To read more about our open source efforts, click [here](http://www.outworkers.com/work).
-
 Roadmap
 ========
 
@@ -62,7 +29,16 @@ adopters, please get in touch. We are very happy and eager to listen.
 
 - [x] Further cleanup of build, making project more lightweight, separating Twitter primitives support into `phantom-finagle`. (1.26.0)
 
-- [x] Support for case sensitive Cassandra tables and keyspace names. (1.27.0)
+
+#### Phantom 1.30.x
+
+- [ ] Comparison of Phantom versus other established tools. 
+
+- [ ] Support for case sensitive Cassandra tables and keyspace names.
+
+- [ ] Macro derived primitives for complex types.
+
+- [ ] Support for tuple columns and collection columns, as well as frozen columns.
 
 - [ ] Deeper integration of CQL features, such as advanced `USING` clauses, `GROUP BY` and `PER PARTITION LIMIT`.(2.0.0)
 
@@ -70,7 +46,48 @@ adopters, please get in touch. We are very happy and eager to listen.
 
 - [ ] A `KeySpaceBuilder` that allows type safe specification of keyspace creation properties.(1.30.x)
 
+
+#### Phantom 2.0.0
+
+- [ ] Removing `scala-reflect.jar` from `build.sbt`, replacing the DSL mechanism with a macro based one.
+
 - [ ] Bringing test coverage to 100%(2.0.0)
 
 - [ ] Ability to specify application wide configuration, such as case sensitive column names.
+
+- [ ] A new website with highly improved documentation, as well as a per version docs browser.
+
+- [ ] Replacing Travis Cassandra service with CCM to natively include multi-version testing in our setup.
+
+### Phantom Pro
+
+#### v1.0.0
+
+- [ ] Full support for UDTs.
+- [ ] User defined functions.
+- [ ] User defined aggregates.
+- [ ] Cassandra 3.8+ support.
+- [ ] Materialised views.
+- [ ] Development automated schema migrations.
+
+#### 1.1.0
+- [ ] Auto-tables, ability to generate queries entirely of out `case class` definitions.
+- [ ] Advanced table migrations.
+
+Commercial support
+===================
+<a href="#table-of-contents">back to top</a>
+
+We, the people behind phantom, run a software development house specialising in Scala and NoSQL. If you are after enterprise grade
+training or support for using phantom, [Outworkers](http://outworkers.com) is here to help!
+
+We offer a comprehensive range of elite Scala development services, including but not limited to:
+
+- Software development
+- Remote contractors for hire
+- Advanced Scala and Cassandra training
+
+We are huge advocates of open source and we will open source every project we can! To read more about our open source efforts, click [here](http://www.outworkers.com/work).
+
+
 
