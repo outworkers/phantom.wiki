@@ -77,7 +77,8 @@ If you use a single partition key, the ```PartitionKey``` will always be the fir
 
 Let's take for example the following CQL table, describing culinary recipes:
 
-```
+```sql
+
 CREATE TABLE IF NOT EXISTS somekeyspace.recipes(
   url text,
   description text,
@@ -130,7 +131,9 @@ Using more than one `PartitionKey[T]` in your schema definition will output a Co
 
 The CQL correspondent of the above schema looks like this:
 
-```PRIMARY_KEY(
+```sql
+
+PRIMARY_KEY(
   // First the PartitionKeys
   (your_partition_key_1, your_partition_key2),
 
