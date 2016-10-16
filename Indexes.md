@@ -211,7 +211,7 @@ To fully define a clustering column, you MUST also mixin either ```Ascending``` 
 =======================================
 <a href="#table-of-contents">back to top</a>
 
-Phantom also supports using Compound keys out of the box. The schema can once again by auto-generated.
+Phantom also supports using Compound keys out of the box. The schema can once again by auto-generated. One important thing to note is that if you want to use a compound key and define `ClusteringOrder`, you will need to define `ClusteringOrder` on all the columns that would normally be a `PrimaryKey`. The reason for this is because Cassandra needs to know how to order the records inside the partition, and it cannot order just on a single field.
 
 A table can have multiple ```PartitionKey``` keys and several ```PrimaryKey``` definitions. Phantom will use these keys to build a compound value. Example scenario, with the compound key: ```(id, timestamp, name)```
 
@@ -223,8 +223,8 @@ sealed class ExampleRecord3 extends CassandraTable[ExampleRecord3, ExampleModel]
 
   object id extends UUIDColumn(this) with PartitionKey[UUID]
   object order_id extends LongColumn(this) with ClusteringOrder[Long] with Descending
-  object timestamp extends DateTimeColumn(this) with PrimaryKey[DateTime]
-  object name extends StringColumn(this) with PrimaryKey[String]
+  object timestamp extends DateTimeColumn(this) with ClusteringOrder[DateTime] with Descending
+  object name extends StringColumn(this) with ClusteringOrder[String] with Ascending
   object props extends MapColumn[ExampleRecord2, ExampleRecord, String, String](this)
   object test extends OptionalIntColumn(this)
 
