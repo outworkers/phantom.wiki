@@ -170,7 +170,7 @@ SELECT WHERE partition_key = "some value" AND primary_key_1 = "some_other_1" AND
 
 If you want any other kinds of where clause matches, you will need to basically use alternative modelling approaches to obtain them. Obviously you can mix any kind of valid `where` operators above, so you don't have to use `eqs`.
 
-<a id="secondary-index">Secondary indexex</a>
+<a id="secondary-index">Secondary indexes</a>
 ==============================================
 
 This is a secondary index in Cassandra. It can help you enable querying really fast, but it's not exactly high performance. It's generally best to avoid it, we implemented for the sake of being feature complete.
