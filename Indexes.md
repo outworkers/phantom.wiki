@@ -146,11 +146,12 @@ As its name says, using this will mark a column as ```PrimaryKey```. Using multi
 In essence, a compound key means your table has **exactly one partition key and at least one primary key**. This mix is called compound 
 
 A compound key in C* looks like this:
-```PRIMARY_KEY(
+```sql
+PRIMARY_KEY(
      partition_key,
      primary_key_1,
      primary_key_2
-)```.
+)```
 
 Before you add too many of these, remember they all have to go into a ```where``` clause.
 You can only query with either the full partition key or the full primary key, even if its compound. phantom can't yet give you a compile time error for this, but Cassandra will give you a runtime one.
