@@ -145,7 +145,8 @@ As its name says, using this will mark a column as ```PrimaryKey```. Using multi
 
 In essence, a compound key means your table has **exactly one partition key and at least one primary key**. This mix is called compound 
 
-A compound key in C* looks like this:
+A compound key in C* looks like this.
+
 ```sql
 PRIMARY_KEY(
      partition_key,
@@ -202,7 +203,47 @@ sealed class ExampleRecord4 extends CassandraTable[ExampleRecord4, ExampleModel]
 <a id="clustering-order">ClusteringOrder</a>
 =================================================
 
-This can be used with either ```java.util.Date``` or ```org.joda.time.DateTime```. It tells Cassandra to store records in a certain order based on this field.
+This can be used with either ```java.util.Date``` or ```org.joda.time.DateTime```, or a anything that has an order really. It tells Cassandra to store records in a certain order based on this field. Bear in mind, only the partition is ordered, not the whole table.
+
+What this means is that the `PartitionKey` part of your primary key is not used to determine ordering, but used to determine the partition. In practice, let's assume you have a table of events for every sensor emitting data, something like a solar panel system, and you want to store data for every panel.
+
+The schema at a very simplistic level might look something like this.
+
+```sql
+CREATE TABLE events_by_sensor(
+  sensor_id uuid,
+  event_id timeuuid,
+  event_name text,
+  event_category text,
+  solary_capacity bigint,
+  PRIMARY_KEY(sensor, event_id)
+)
+```
+
+So we are using the `sensor_id` to be able to fetch all events for a given `sensor_id` with `SELECT WHERE sensor_id = ?`, and based on that we can retrieve specific sensor records. Let's assume we want to make sure only the most recent events are retrieved. Cassandra gives us `CLUSTERING ORDER` for that very reason.
+
+```sql
+CREATE TABLE events_by_sensor(
+  sensor_id uuid,
+  event_id timeuuid,
+  event_name text,
+  event_category text,
+  solary_capacity bigint,
+  PRIMARY_KEY(sensor, event_id)
+) WITH CLUSTERING ORDER BY (event_id desc)
+```
+
+But this ordering will be specific to a particular `sensor_id`. What this means is that the following query will give you the 10 most recent events. This is because we told Cassandra to cluster records inside the sensor partition by their `event_id`, and because the `event_id` is a `timeuuid`, it will be compared by the `timestamp` contained within the `timeuuid`, and that will happen on every insert, Cassandra will figure out where in the `sensor_id` partition to insert the new event to satisfy ordering requirements.
+
+```sql
+SELECT * FROM keyspace.events_by_sensor WHERE sensor_id = ? LIMIT 10
+```
+
+However, if you were to simply retrieve 10 records at random from the table, you have no implicit ordering. So the ordering you define on the clustering columns will not influence the ordering of the partition keys at all, which makes perfect sense if you think about how Cassandra nests data, but may confuse you at first.
+
+```sql
+SELECT * FROM keyspace.events_by_sensor WHERE LIMIT 10.
+```
 
 An example might be: ```object timestamp extends DateTimeColumn(this) with ClusteringOrder[DateTime] with Ascending```.
 
