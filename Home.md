@@ -65,7 +65,8 @@ adopters, please get in touch. We are very happy and eager to listen.
 
 #### v1.0.0
 
-- [ ] Full support for UDTs.
+- [x] Full support for UDTs.
+- [ ] Support for UDT collection types.
 - [ ] User defined functions.
 - [ ] User defined aggregates.
 - [ ] Cassandra 3.8+ support.
