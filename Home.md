@@ -32,24 +32,24 @@ adopters, please get in touch. We are very happy and eager to listen.
 
 #### Phantom 1.30.x
 
-- [ ] Comparison of Phantom versus other established tools. 
+- [x] Comparison of Phantom versus other established tools. 
 
 - [ ] Support for case sensitive Cassandra tables and keyspace names.
 
-- [ ] Macro derived primitives for complex types.
+- [ ] Support for tuple columns and collection columns
 
-- [ ] Support for tuple columns and collection columns, as well as frozen columns.
+- [x] Support for frozen collection columns as primary columns.
 
 - [ ] Deeper integration of CQL features, such as advanced `USING` clauses, `GROUP BY` and `PER PARTITION LIMIT`.(2.0.0)
 
 - [ ] SASI Index support.
 
-- [ ] A `KeySpaceBuilder` that allows type safe specification of keyspace creation properties.(1.30.x)
+- [x] A `KeySpaceBuilder` that allows type safe specification of keyspace creation properties.(available as of 1.29.4)
 
 
 #### Phantom 2.0.0
 
-- [ ] Removing `scala-reflect.jar` from `build.sbt`, replacing the DSL mechanism with a macro based one.
+- [x] Removing `scala-reflect.jar` from `build.sbt`, replacing the DSL mechanism with a macro based one.
 
 - [ ] Bringing test coverage to 100%(2.0.0)
 
@@ -57,7 +57,9 @@ adopters, please get in touch. We are very happy and eager to listen.
 
 - [ ] A new website with highly improved documentation, as well as a per version docs browser.
 
-- [ ] Replacing Travis Cassandra service with CCM to natively include multi-version testing in our setup.
+- [x] Replacing Travis Cassandra service with CCM to natively include multi-version testing in our setup.
+
+- [x] Macro derived primitives for complex types.
 
 ### Phantom Pro
 
