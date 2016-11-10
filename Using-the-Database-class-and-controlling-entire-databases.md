@@ -163,6 +163,9 @@ trait UserService extends AppDatabase {
       byEmail <- database.usersByEmail.store(user)
     } yield byEmail
   }
+
+  def findById(id: UUID): Future[Option[User]] = database.users.findById(id)
+  def findByEmail(email: String): Future[Option[User]] = database.usersByEmail.findByEmail(email)
 }
 ```
 
