@@ -142,12 +142,12 @@ class UserDatabase(override val connector: KeySpaceDef) extends Database(connect
   object usersByEmail extends ConcreteUsersByEmail with connector.Connector
 }
 
-```scala
 
-// So now we are saying we have a trait that will eventually provide a reference to a specific database.
+// So now we are saying we have a trait
+// that will eventually provide a reference to a specific database.
 trait AppDatabase extends DatabaseProvider[AppDatabase]
 
-class UserService extends AppDatabase {
+trait UserService extends AppDatabase {
   
   /**
    * Stores a user into the database guaranteeing application level consistency of data.
@@ -172,6 +172,71 @@ All I can see is a `def storeUser(user: User)` which is all very sensible, so th
 
 Pretty much the only thing left is the `ResultSet`, and we can get rid of that too should we choose to map it to a domain specific class. It could be useful if we want to hide the fact that we are using Cassandra completely from any database service consumer.
 
+
+#### Using the DatabaseProvider to specify environments
+
+Ok, so now we have all the elements in place to create the cake pattern, the next step is to basically flesh out the environments we want. In almost 99% of all cases, we only have two provider traits in our entire app, one for `production` or runtime mode, the other for `test`, since we often want a test cluster to fire requests against during the `sbt test` phase.
+
+
+Let's go ahead and create two complete examples. We are going to make some simple assumptions about how settings for Cassandra look like in production/runtime vs tests, but don't take those seriously, they are just for example purposes more than anything, to show you what you can do with the phantom API.
+
+Let's look at the most basic example of defining a test connector, which will use all default settings plus a call to `noHearbeat` which will disable heartbeats by setting a pooling option to 0 inside the `ClusterBuilder`. We will go through that in more detail in a second, to show how we can specify more complex options using `ContactPoint`.
+
+```scala
+
+object TestConnector {
+  val connector = ContactPoint.local
+    .noHeartbeat()
+    .keySpace("myapp_example")
+}
+
+object TestDatabase extends AppDatabase(TestConnector.connector)
+
+trait TestDatabaseProvider extends AppDatabaseProvider {
+  override def database: AppDatabase = TestDatabase
+}
+```
+
+It may feel verbose or slightly too much at first, but the objects wrapping the constructs are basically working a lot in our favour to guarantee the thread safe just in time init static access to various bits that we truly want to be static. Again, we don't want more than one contact point initialised, more than one session and so on, we want it all crystal clear static from the get go.
+
+And this is how you would use that provider trait now. We're going to assume ScalaTest is the testing framework in use, but of course that doesn't matter.
+
+```scala
+
+import org.scalatest.{BeforeAndAfterAll, OptionValues, Matchers, FlatSpec}
+import org.scalatest.concurrent.ScalaFutures
+import scala.concurrent.ExecutionContext.Implicits.global
+
+class UserServiceTest extends FlatSpec with Matchers with ScalaFutures {
+
+  val userService = new UserService with TestDatabaseProvider {}
+
+  override def beforeAll(): Unit = {
+    super.beforeAll()
+    // all our tables will now be initialised automatically against the target keyspace.
+    database.create()
+  }
+  
+  it should "store a user using the user service and retrieve it by id and email" in {
+    val user = User(...)
+    
+    val chain = for {
+      store <- userService.store(user)
+      byId <- userService.findById(user.id)
+      byEmail <- userService.findByEmail(user.email)
+    } yield (byId, byEmail)
+
+    whenReady(chain) { case (byId, byEmail) => 
+      byId shouldBe defined
+      byId.value shouldEqual user
+
+      byEmail shouldBe defined
+      byEmail.value shouldEqual user
+    }
+  }
+}
+
+```
 
 
 #### Automated schema generation using Database
