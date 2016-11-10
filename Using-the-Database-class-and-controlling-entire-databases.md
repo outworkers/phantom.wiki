@@ -113,13 +113,64 @@ The interesting bit is that the `connector.Connector` is an inner trait inside t
 
 - You want to invisibly and statically point to the same session object and you want to avoid all possible race conditions.
 
-- E.g you don't want multiple sessions to be instantiated or you don't want your app to connect to Cassandra multiple times just on the basis that a lot of threads are trying to right to Cassandra at the same time.
+- E.g you don't want multiple sessions to be instantiated or you don't want your app to connect to Cassandra multiple times just on the basis that a lot of threads are trying to write to Cassandra at the same time.
 
 - You don't want to explicitly refer to `session` every single time, because that's just Java-esque boilerplate. You wouldn't do it in CQL and that's why phantom tries to offer a more fluent DSL instead, the only distinction being in phantom you drive from entities, so the table gets "specified first".
 
+We mask away all that complexity from the end user with the help of a few constructs, `ContactPoint`, `Database` and `DatabaseProvider`.
 
-#####
+
+#### The `DatabaseProvider` injector trait
 
 Sometimes developers can choose to wrap a `database` further, into specific database services that basically move the final destination bit "up one more level", making the services the final level of encapsulation. Why do this? As you will see below, it's useful when separating services for specific entities and for guaranteeing app level consistency of data for de-normalised database entities and indexes.
 
-- It is designed to offer automated initialisation capabilities to 
+And this is why we offer another native construct, namely the `DatabaseProvider` trait. This is another really simple but really powerful trait that's generally used cake pattern style.
+
+```scala
+
+trait DatabaseProvider[T <: Database[T]] {
+  def database: T
+}
+```
+
+This is pretty simple in its design, it simply aims to provide a simple way of injecting a reference to a particular `database` inside a consumer. For the sake of argument, let's say we are designing a `UserService` backed by Cassandra and phantom. Here's how it might look like:
+
+```scala
+
+class UserDatabase(override val connector: KeySpaceDef) extends Database(connector) {
+  object users extends ConcreteUsers with connector.Connector
+  object usersByEmail extends ConcreteUsersByEmail with connector.Connector
+}
+
+```scala
+
+// So now we are saying we have a trait that will eventually provide a reference to a specific database.
+trait AppDatabase extends DatabaseProvider[AppDatabase]
+
+class UserService extends AppDatabase {
+  
+  /**
+   * Stores a user into the database guaranteeing application level consistency of data.
+   * E.g we have two tables, one indexing users by ID and another indexing users by email.
+   * As in Cassandra we need to de-normalise data, it's natural we need to store it twice.
+   * But that also means we have to write to 2 tables every time, and here's how
+   * @param user A user case class instance.
+   * @return A future containing the result of the last write operation in the sequence.
+   */
+  def store(user: User): Future[ResultSet] = {
+    for {
+      byId <- database.users.store(user)
+      byEmail <- database.usersByEmail.store(user)
+    } yield byEmail
+  }
+}
+```
+
+If I as your colleague and developer would now want to consume the `UserService`, I would basically create an instance or use a pre-existing one to basically consume methods that only require passing in known domain objects as parameters. Notice how `session`, `keySpace` and everything else Cassandra specific has gone away?
+
+Pretty much the only thing left is the `ResultSet`, and we can get rid of that too should we choose to map it to a domain specific class. It could be useful if we want to hide the fact that we are using Cassandra completely from any database service consumer.
+
+
+
+#### Automated schema generation using Database
+
