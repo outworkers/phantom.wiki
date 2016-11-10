@@ -16,10 +16,10 @@ Let's explore some of the design goals in more detail to understand how things w
 
 Being the final level of segregation between the database layer of your application and every other layer, essentially guaranteeing encapsulation. Beyond this point, no other consumer of your database service should ever know that you are using `Cassandra` as a database.
 
-At the very bottom level, phantom queries require several implicit in scope to execute:
+At the very bottom level, phantom queries require several implicits in scope to execute:
 
 - The `implicit session: com.datastax.driver.core.Session`, that tells us which Cassandra cluster to target.
-- The `implicit keySpace: KeySpace`, which is the keyspace string to use for serialisation.
+- The `implicit keySpace: KeySpace`, describing which keyspace to target. It's just a `String`, but it's more strongly typed as we don't want `implicit` strings in our code, ever.
 - The `implicit ex: ExecutionContextExecutor`, which is a Java compatible flavour of `scala.concurrent.ExecutionContext` and basically allows users to supply any context of their choosing for executing database queries.
 
 However, from an app or service consumer perspective, when pulling in dependencies or calling a database service, as a developer I do not want to be concerned with providing a `session` or a `keySpace`. Under some circumstances I may want to provide a custom `ExecutionContext` but that's a different story.
