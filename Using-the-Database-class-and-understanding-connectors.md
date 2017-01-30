@@ -35,7 +35,7 @@ case class Recipe(
   uid: UUID
 )
 
-class Recipes extends CassandraTable[ConcreteRecipes, Recipe] {
+class Recipes extends CassandraTable[ConcreteRecipes, Recipe] with RootConnector {
 
   object url extends StringColumn(this) with PartitionKey[String]
 
@@ -50,22 +50,6 @@ class Recipes extends CassandraTable[ConcreteRecipes, Recipe] {
   object props extends MapColumn[String, String](this)
 
   object uid extends UUIDColumn(this)
-
-
-  override def fromRow(r: Row): Recipe = {
-    Recipe(
-      url(r),
-      description(r),
-      ingredients(r),
-      servings(r),
-      lastcheckedat(r),
-      props(r),
-      uid(r)
-    )
-  }
-}
-
-abstract class ConcreteRecipes extends Recipes with RootConnector {
 
   def store(recipe: Recipe): InsertQuery.Default[ConcreteRecipes, Recipe] = {
     insert
