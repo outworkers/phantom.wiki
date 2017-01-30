@@ -9,11 +9,8 @@ resolution errors.
 
 ```scala
 resolvers ++= Seq(
-  "Java.net Maven2 Repository"       at "http://download.java.net/maven/2/",
-  "Twitter Repository"               at "http://maven.twttr.com",
   Resolver.typesafeRepo("releases"),
-  Resolver.sonatypeRepo("releases"),
-  Resolver.bintrayRepo("websudos", "oss-releases")
+  Resolver.sonatypeRepo("releases")
 )
 ```
 
@@ -23,7 +20,7 @@ For most things, all you need is the main ```phantom-dsl``` module. This will br
 
 ```scala
 libraryDependencies ++= Seq(
-  "com.websudos"  %% "phantom-dsl"                   % phantomVersion
+  "com.outworkers"  %% "phantom-dsl"                   % phantomVersion
 )
 ```
 
@@ -39,7 +36,7 @@ libraryDependencies ++= Seq(
   "com.websudos"  %% "phantom-finagle"               % phantomVersion,
   "com.websudos"  %% "phantom-jdk8"                  % phantomVersion,
   "com.websudos"  %% "phantom-thrift"                % phantomVersion,
-  "com.websudos"  %% "phantom-reactivestreams"       % phantomVersion,
+  "com.websudos"  %% "phantom-streams"               % phantomVersion,
   "com.websudos"  %% "phantom-sbt"                   % phantomVersion
 )
 ```
@@ -56,7 +53,7 @@ In your `plugins.sbt`, you will also need this if you plan to use `phantom-sbt`:
 ```scala
 
 def outworkersPattern = {
-  val pList = List("[organisation]/[module](_[scalaVersion])(_[sbtVersion])/[revision]/[artifact]-[revision](-[classifier]).[ext]")
+  val pList = Resolver.mavenStyleBasePattern) :: Nil
   Patterns(pList, pList, true)
 }
 
@@ -64,7 +61,7 @@ resolvers ++= Seq(
   Resolver.url("Maven Ivy Outworkers", url(Resolver.DefaultMavenRepositoryRoot))(outworkersPattern)
 )
 
-addSbtPlugin("com.websudos" %% "phantom-sbt" % "1.27.0")
+addSbtPlugin("com.outworkers" %% "phantom-sbt" % phantomVersion)
 
 ```
 
