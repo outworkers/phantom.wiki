@@ -1,4 +1,5 @@
-[![Build Status](https://travis-ci.org/outworkers/phantom.svg?branch=develop)](https://travis-ci.org/outworkers/phantom) [![Coverage Status](https://coveralls.io/repos/outworkers/phantom/badge.svg)](https://coveralls.io/r/outworkers/phantom) [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.websudos/phantom-dsl_2.11/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.websudos/phantom-dsl_2.11) [![Bintray](https://api.bintray.com/packages/websudos/oss-releases/phantom/images/download.svg) ](https://bintray.com/websudos/oss-releases/phantom-dsl/_latestVersion)
+[![Build Status](https://travis-ci.org/outworkers/phantom.svg?branch=develop)](https://travis-ci.org/outworkers/phantom?branch=develop) [![Coverage Status](https://coveralls.io/repos/github/outworkers/phantom/badge.svg?branch=develop)](https://coveralls.io/github/outworkers/phantom?branch=develop)  [![Codacy Rating](https://api.codacy.com/project/badge/grade/25bee222a7d142ff8151e6ceb39151b4)](https://www.codacy.com/app/flavian/phantom_2) [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.outworkers/phantom-dsl_2.11/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.outworkers/phantom-dsl_2.11) [![Bintray](https://api.bintray.com/packages/outworkers/oss-releases/phantom-dsl/images/download.svg) ](https://bintray.com/outworkers/oss-releases/phantom-dsl/_latestVersion) [![ScalaDoc](http://javadoc-badge.appspot.com/com.outworkers/phantom-dsl_2.11.svg?label=scaladoc)](http://javadoc-badge.appspot.com/com.outworkers/phantom-dsl_2.11) [![Gitter](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/outworkers/phantom?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
+===============================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================
 
 <a id="integrating-phantom">Integrating phantom in your project</a>
 ===================================================================
@@ -30,14 +31,14 @@ The full list of available modules is:
 
 ```scala
 libraryDependencies ++= Seq(
-  "com.websudos"  %% "phantom-connectors"            % phantomVersion,
-  "com.websudos"  %% "phantom-dsl"                   % phantomVersion,
-  "com.websudos"  %% "phantom-example"               % phantomVersion,
-  "com.websudos"  %% "phantom-finagle"               % phantomVersion,
-  "com.websudos"  %% "phantom-jdk8"                  % phantomVersion,
-  "com.websudos"  %% "phantom-thrift"                % phantomVersion,
-  "com.websudos"  %% "phantom-streams"               % phantomVersion,
-  "com.websudos"  %% "phantom-sbt"                   % phantomVersion
+  "com.outworkers"   %% "phantom-connectors"            % phantomVersion,
+  "com.outworkers"   %% "phantom-dsl"                   % phantomVersion,
+  "com.outworkers"   %% "phantom-example"               % phantomVersion,
+  "com.outworkers"   %% "phantom-finagle"               % phantomVersion,
+  "com.outworkers"   %% "phantom-jdk8"                  % phantomVersion,
+  "com.outworkers"   %% "phantom-thrift"                % phantomVersion,
+  "com.outworkers"   %% "phantom-streams"               % phantomVersion,
+  "com.outworkers"   %% "phantom-sbt"                   % phantomVersion
 )
 ```
 If you include ```phantom-finagle```, make sure to add the following resolvers:
